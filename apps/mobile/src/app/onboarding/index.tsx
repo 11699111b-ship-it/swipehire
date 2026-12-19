@@ -8,6 +8,8 @@ import { parseResumeFile, parseResumeText, sampleCandidate, type ParsedResume } 
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
+const MIN_CHARS = 200;
+
 export default function Start() {
   const t = useTheme();
   const { setCv, setPrefs } = useStore.getState();
@@ -20,7 +22,11 @@ export default function Start() {
     setBusy(true); setError(null);
     try { await job(); } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); } finally { setBusy(false); }
   };
-  const accept = (r: ParsedResume, fileName: string) => { setCv({ skills: r.skills, years: r.years, fileName }); router.push('/onboarding/check'); };
+  const accept = (r: ParsedResume, fileName: string) => {
+    setCv({ skills: r.skills, years: r.years, headline: r.headline, fileName });
+    if (r.headline && useStore.getState().prefs.roles.length === 0) setPrefs({ roles: [r.headline] });
+    router.push('/onboarding/check');
+  };
 
   const pick = () => run(async () => {
     const res = await DocumentPicker.getDocumentAsync({ type: ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'], copyToCacheDirectory: true });
@@ -52,7 +58,8 @@ export default function Start() {
               <View style={{ gap: 10 }}>
                 <TextInput multiline value={text} onChangeText={setText} placeholder="Paste your resume text here" placeholderTextColor={t.mute}
                   style={{ minHeight: 160, borderWidth: 1.5, borderColor: t.line, borderRadius: 12, padding: 12, color: t.ink, textAlignVertical: 'top' }} />
-                <Button label="Use this text" disabled={text.trim().length < 50} onPress={() => run(async () => accept(await parseResumeText(text), 'Pasted text'))} />
+                <T size={12} color="mute">{text.trim().length < MIN_CHARS ? `Paste at least ${MIN_CHARS} characters so we can read your skills (${text.trim().length} so far).` : 'Ready.'}</T>
+                <Button label="Use this text" disabled={text.trim().length < MIN_CHARS} onPress={() => run(async () => accept(await parseResumeText(text), 'Pasted text'))} />
               </View>
             ) : <Button label="Paste resume text instead" kind="ghost" onPress={() => setPaste(true)} />}
             <Button label="Try with a sample candidate" kind="outline" onPress={sample} />

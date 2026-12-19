@@ -45,7 +45,7 @@ export function Meter({ label, n, max, tone, onPress }: { label: string; n: numb
   const t = useTheme();
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 }}>
-      <Text style={{ width: 110, fontSize: 13, color: t.ink }} numberOfLines={1}>{label}</Text>
+      <Text style={{ width: 150, fontSize: 13, color: t.ink }} numberOfLines={1}>{label}</Text>
       <View style={{ flex: 1, height: 10, borderRadius: 6, backgroundColor: t.fill, overflow: 'hidden' }}><View style={{ width: `${(n / Math.max(max, 1)) * 100}%`, height: '100%', backgroundColor: t[tone] }} /></View>
       <Text style={{ width: 22, textAlign: 'right', fontSize: 12, color: t.mute }}>{n}</Text>
     </View>
@@ -77,3 +77,5 @@ export const Screen = ({ children, pad = 16 }: { children: ReactNode; pad?: numb
 export const salaryText = (j: { minSalary: number | null; maxSalary: number | null; honesty: { salaryStated: boolean } }) =>
   j.honesty.salaryStated ? (j.minSalary === j.maxSalary ? `₹${j.maxSalary} LPA` : `₹${j.minSalary}-${j.maxSalary} LPA`) : null;
 export const placeText = (j: { cities: string[]; workMode: string | null }) => [j.cities.slice(0, 2).join(', ') + (j.cities.length > 2 ? ` +${j.cities.length - 2}` : ''), j.workMode].filter(Boolean).join(' · ');
+
+export const cleanTitle = (title: string) => title.replace(/\s*\(\d+\s*-\s*\d+\s*yrs?\)\s*$/i, '');

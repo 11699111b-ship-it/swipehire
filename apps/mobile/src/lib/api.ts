@@ -16,7 +16,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 const json = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-export type ParsedResume = { skills: string[]; years?: number; chars: number };
+export type ParsedResume = { skills: string[]; years?: number; headline?: string; chars: number };
 
 export const parseResumeText = (text: string) => request<ParsedResume>('/resume', json({ text }));
 

@@ -47,9 +47,19 @@ export function findYears(text: string): number | undefined {
   return nums.length ? Math.max(...nums) : undefined;
 }
 
+const TITLE = /\b((?:senior|sr\.?|junior|jr\.?|lead|staff|principal|associate|chief)\s+)?(?:[a-z0-9/+#.-]+\s+){0,3}(engineer|developer|architect|manager|scientist|analyst|designer|consultant|programmer|lead)\b/i;
+
+export function findRole(text: string): string | undefined {
+  for (const line of text.split(/\n|\. |\|/).slice(0, 40)) {
+    const m = line.match(TITLE);
+    if (m) return m[0].trim().replace(/\s+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+  }
+  return undefined;
+}
+
 export async function parseResumeText(text: string): Promise<Cv & { chars: number }> {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length < 200) throw new HttpError(422, "That file has almost no readable text. It may be a scanned image.");
   const skills = findSkills(clean, await vocabulary());
-  return { skills, years: findYears(clean), chars: clean.length };
+  return { skills, years: findYears(clean), headline: findRole(text), chars: clean.length };
 }

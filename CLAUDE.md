@@ -5,24 +5,25 @@ Hackathon project (hirist MCP, submission 2026-12-19 18:00 IST). iOS app on Expo
 Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes and prototypes are approved by the owner before product code.
 
 ## Rules
-- The hirist MCP is read-only. Never claim an application was submitted. Right swipe means "interested"; Apply opens the hirist job page in the in-app browser, and only the user's answer to "Did you apply?" marks a job applied.
+- The hirist MCP is read-only. Never claim an application was submitted. Right swipe means "interested"; only the user's answer to "Did you apply?" marks a job applied. The MCP jobs (synthetic dataset) carry no apply URL, so Apply opens a page only when `APPLY_URL_TEMPLATE` is set to a verified pattern; otherwise the app offers "Mark as applied" and says why.
 - The LLM never originates a fact about the resume or a job (same rule as the jobagent project). Models return indices or structured fields; code reads the words.
 - Keys (hirist, LLM) live only in the API's environment, never in the app or the repo. `.env` is gitignored.
-- The app reads jobs from the ingested `data/jobs.json` via the API, never from the MCP at demo time.
+- The API calls the MCP live with a 15-minute in-memory cache (600 entries, oldest evicted). A full deck builds in about 2 s.
+- Scoring is deterministic code (must-have skills, experience, location and work mode); no model in the score. Divyam (OpenAI Chat Completions, `DIVYAM_*` env) is for the voice agents only.
 - Do not hardcode product values (deck size, refresh rule). They are open decisions in PLAN.md section 15.
 - Keep docs current in the same change as the code.
 
 ## Layout
 - `apps/mobile` Expo app (expo-router)
-- `apps/api` Hono API (not created yet)
-- `scripts/ingest` MCP to `data/jobs.json` (not created yet)
+- `apps/api` Hono API: `src/mcp.ts` client, `src/score.ts` scoring (+ tests), `src/resume.ts`, `src/deck.ts`, `src/index.ts` routes
 - `docs/` plan, wireframes, prototypes
 
 ## Status (update every session)
-- Stage: plan v3 and wireframes v3 drawn, awaiting owner review. No product code yet.
-- Done: Expo SDK 58 scaffold in `apps/mobile`, plan (`docs/PLAN.md`), wireframes (`docs/wireframes/`, mirrored in `~/Downloads/swipehire-wireframes/`).
-- Next: owner approves wireframes v3, then clickable prototypes, then approval of prototypes, then build in the order in PLAN.md section 11.
-- Blocked on: hirist MCP key (owner connects it with `claude mcp add`; never paste keys in chat), and the open decisions in PLAN.md section 15.
+- Stage: v1 built and verified in the browser at phone size (17 scripted user flows); pushed to the private GitHub repo `swipehire` after each iteration.
+- Run: API `cd apps/api && pnpm start` (:8790, all interfaces). App on a phone: `cd apps/mobile && EXPO_PUBLIC_API_URL=http://<Mac LAN IP>:8790 npx expo start`, scan the QR with Expo Go (same Wi-Fi). Web: add `--web`.
+- Keys in `apps/api/.env` (gitignored): hirist MCP, Divyam, ElevenLabs (added via `@elevenlabs/cli onboard`).
+- Next: voice agents (HR and hiring manager per company, mock interview) with ElevenLabs + Divyam, once the owner picks the voice mode.
+- Open: deck size and refresh rule (`DECK_SIZE` env, default 20), apply URL pattern, backend host for use off the home Wi-Fi.
 
 ## Process rules
 - Never delete or overwrite an earlier wireframe version. Each version is its own file in `docs/wireframes/` (`v1.html`, `v2.html`, `v3.html`; `index.html` lists them). New work goes in the next version file. The owner liked v1.
@@ -40,3 +41,7 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Wireframes v2: gap review (14 gaps), 15 user flows, new screens (check-what-we-read, preferences, settings, gap detail, closed job, login wall, pending banner, offline, low-fit deck). Corrected the privacy copy: the resume IS sent to the server and an AI model; say so.
 - 2026-12-19 AI interviewer added as v1.1 (after v1 works), framed as private practice because brief direction 04 objects to AI-generated JD tests. Typing vs voice open.
 - 2026-12-19 Wireframes v3: target roles definable on Profile (Applying for card, edit roles, update-deck confirmation, role pills on the deck, per-role strengths and gaps). v1 and v2 kept as separate files at the owner's request.
+- 2026-12-19 Build: scoring is deterministic (no LLM) and the API reads the MCP live with a cache, replacing the ingest-to-file plan. Faster, free and every point is explainable.
+- 2026-12-19 `hirist.com/j/<id>` returned a 404; MCP jobs have no apply URL. Apply link is an env setting, empty by default, with an honest "Mark as applied" fallback.
+- 2026-12-19 Voice is back for v1 (owner): at the end of the flow the user talks to the company's HR (questions about the company, from MCP data) and its hiring manager (mock interview), via ElevenLabs. Divyam uses Chat Completions. Personas are labelled AI practice.
+

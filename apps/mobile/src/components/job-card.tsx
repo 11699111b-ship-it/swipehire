@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { bandColor, bandLabel, useTheme } from '@/lib/theme';
 import type { ScoredJob } from '@/lib/types';
-import { Chip, Chips, placeText, Ring, salaryText, T } from './ui';
+import { Chip, Chips, cleanTitle, placeText, Ring, salaryText, T } from './ui';
 
 export function JobCard({ job }: { job: ScoredJob }) {
   const t = useTheme();
@@ -12,7 +12,7 @@ export function JobCard({ job }: { job: ScoredJob }) {
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
         <Ring job={job} />
         <View style={{ flex: 1 }}>
-          <T size={17} weight="700" lines={2}>{job.title}</T>
+          <T size={17} weight="700" lines={2}>{cleanTitle(job.title)}</T>
           <T size={12} color="mute" lines={1}>{job.company} · {placeText(job)}</T>
         </View>
       </View>
