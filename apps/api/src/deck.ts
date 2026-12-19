@@ -3,7 +3,7 @@ import { scoreJob, splitSkills, type Cv, type Prefs, type RawJob, type ScoredJob
 
 type Compact = { id: number; skills: string; title: string };
 const POOL_PER_SEARCH = 25;
-const MAX_DETAIL = 40;
+const MAX_DETAIL = 60;
 const MAX_SEARCHES = 6;
 
 function searches(cv: Cv, prefs: Prefs): { role: string; args: Record<string, unknown> }[] {

@@ -11,7 +11,7 @@ app.use("*", cors());
 
 const deckSize = () => {
   const n = Number(process.env.DECK_SIZE);
-  return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 20;
+  return Number.isInteger(n) && n >= 1 ? n : Infinity;
 };
 const strs = (v: unknown, max = 10): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length < 100).slice(0, max) : [];

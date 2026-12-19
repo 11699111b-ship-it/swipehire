@@ -51,7 +51,7 @@ export const useStore = create<State>()(
       removeFromShortlist: (id) => set((s) => { const { [id]: _a, ...applied } = s.applied; return { applied, swipes: { ...s.swipes, [id]: { dir: 'left', at: Date.now() } }, pending: s.pending === id ? null : s.pending }; }),
       reset: () => set({ ...initial }),
     }),
-    { name: 'swipehire-v1', storage: createJSONStorage(() => AsyncStorage) },
+    { name: 'swipehire-v2', storage: createJSONStorage(() => AsyncStorage) },
   ),
 );
 
