@@ -59,3 +59,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Typeface: Plus Jakarta Sans (owner: modern but readable), one family per weight via face() in ui.tsx because iOS custom fonts ignore fontWeight; body line height 1.45; app waits for fonts before first render; call page loads it from Google Fonts.
 - 2026-12-19 Resume upload on iPhone failed with "Couldn't reach the server" (multipart file:// never reached the API). Native now reads the file with expo-file-system/legacy and posts { fileBase64, name } JSON to /resume; web still uses multipart. Server caps base64 at 14 MB.
 - 2026-12-19 Icons showed as "?" boxes on iPhone after the font change. Ionicons.font is now preloaded in the root useFonts with Plus Jakarta Sans.
+- 2026-12-19 Light theme only (owner: "go back to white theme"). useTheme always returns light, status bar dark, app.json userInterfaceStyle light; the dark palette is kept in theme.ts.

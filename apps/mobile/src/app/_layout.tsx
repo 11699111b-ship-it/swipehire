@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useColorScheme, View } from 'react-native';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Button, Sheet, T } from '@/components/ui';
 import { useAsk } from '@/lib/apply';
@@ -28,12 +28,12 @@ function DidYouApply() {
 
 export default function Root() {
   const [fontsReady] = useFonts({ ...Ionicons.font, PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold });
-  const dark = useColorScheme() === 'dark';
+  const dark = false;
   if (!fontsReady) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={dark ? DarkTheme : DefaultTheme}>
-        <StatusBar style="auto" />
+        <StatusBar style="dark" />
         <View style={{ flex: 1 }}>
           <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal', headerTitleStyle: { fontFamily: 'PlusJakartaSans_700Bold' }, headerTransparent: false, headerShadowVisible: false, headerStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' }, contentStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' } }}>
             <Stack.Screen name="index" options={{ headerShown: false }} />
