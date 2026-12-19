@@ -1,6 +1,6 @@
 # SwipeHire: plan
 
-Working name. Status: waiting for your approval. After that come wireframes, then prototypes. Nothing is built until you approve the prototypes.
+Working name. Status: plan v2. Wireframes v2 drawn (`docs/wireframes/index.html`), waiting for your review. After that come clickable prototypes. Nothing is built until you approve the prototypes.
 
 Submission: 18:00 IST, 19 Dec 2026. Build time once approved: about 2.5 hours.
 
@@ -23,11 +23,15 @@ Brief directions it covers: **01** jobs that really fit, **05** honest postings.
 
 | # | Screen | What you do there |
 |---|---|---|
-| 1 | Start | Upload your resume |
-| 2 | Deck | Swipe through up to 20 jobs |
+| 1 | Start | Upload your resume, check what we read, set preferences |
+| 2 | Deck | Swipe through the jobs |
 | 3 | Job detail | See why it scored what it did, then apply |
 | 4 | Shortlist | See your interested and applied jobs |
-| 5 | Profile | See your cumulative strengths and gaps |
+| 5 | Profile | See your cumulative strengths and gaps, tap a gap to see what it blocked |
+| 6 | Settings | Replace resume, edit preferences, see where data lives, clear data |
+| 7 | AI interviewer (v1.1) | Practice an interview for a job or a gap |
+
+Pop-ups and states are listed in the wireframes' checklist: building deck, left-swipe reason, did-you-apply, end of deck, errors, empty, offline, closed job.
 
 ## 4. How a card works
 
@@ -59,7 +63,7 @@ iPhone app <----> small server ---- reads the jobs file
 - **Server:** a small Hono server that holds the secret keys, because keys can't live inside an iPhone app.
 - **Jobs:** the hirist MCP is read-only and may be slow, so a script copies the jobs into a file once. The app reads from that file during the demo.
 - **Scoring:** the same method as jobagent's `score-v3`. It reads the resume and each job, then returns a 0 to 10 score with matched and missing skills. The AI never makes up facts.
-- **Your data:** the resume, swipes and profile stay on the phone. There is no login and no database.
+- **Your data:** the resume, swipes and profile are saved on the phone. There is no login and no database. The resume text is sent to the server and an AI model to be read and scored, and is not stored on our server. The app must say this plainly (an earlier wireframe wrongly said the resume never leaves the phone).
 
 ## 7. Apply: what the app does and doesn't do
 
@@ -76,7 +80,7 @@ iPhone app <----> small server ---- reads the jobs file
 
 ## 9. Not included
 
-Login, notifications, payments, Android, web, voice, and a job refresh schedule.
+Login, notifications, payments, Android, web, and a job refresh schedule. Voice is not in version 1. Status tracking after applying (interview, offer, rejected) is not planned yet.
 
 ## 10. Risks
 
@@ -97,10 +101,30 @@ Login, notifications, payments, Android, web, voice, and a job refresh schedule.
 5. Honesty flags, left-swipe reasons and undo.
 6. Deploy, test on the phone, rehearse, submit by 17:45.
 
-## 12. Decisions for you
+## 12. Version 1.1: AI interviewer (after version 1 works)
+
+Not part of the first build or the 6 pm demo path. Drawn in the wireframes (section 7) so the design leaves room for it.
+
+- **What:** a short practice interview (about 5 questions) for a shortlisted job, or focused on a gap from the Profile. Questions come from the real posting and the user's own resume. A debrief ties feedback to lines in the posting. Practice results show on the Profile next to the real gaps, and are private.
+- **Where it plugs in:** an optional "Start practice" card on Job detail, and a "Practice questions" button on a gap's detail. The server gets one more endpoint. No new storage: results stay on the phone.
+- **Honest caveat:** the hackathon brief (direction 04) asks to test people on the actual job, not an AI-generated JD. This interviewer uses the real posting but writes the questions with AI. It is framed as practice for the user, never as a test for employers.
+- **Open:** typing only, or typing plus voice. Voice was dropped earlier as a forced fit, so it is shown only as a possibility.
+
+## 13. Gaps found in the first wireframes and what changed
+
+Critical: the privacy line was untrue (fixed). High: no preferences step, no fix for a wrongly read resume, no feedback after a right swipe, apply dead ends (login wall, closed job, leaving without answering), no honest state for a thin or low-fit deck, no offline state. Medium: no first-run swipe hint, one-job profile looked like a trend, gaps had no next step, no Settings, mistakes could not be undone, a purposeless Share button, accessibility not stated. Full table with reasons in the wireframes.
+
+## 14. User flows
+
+Fifteen flows plus one for v1.1, each mapped to screens, in the wireframes: first run, resume cannot be read, resume read wrongly, set preferences, swipe session, swipe right then apply, careful check then apply, left without answering, job closed or no link, few or low-fit jobs, finish the deck, learn from profile, replace resume, no connection, fix a mistake, and (v1.1) practice interview.
+
+## 15. Decisions for you
 
 1. **AI provider:** Gemini (jobagent's key, known behaviour) or Divyam (hackathon credits). I'd start on Gemini and switch only if Divyam works within 10 minutes.
 2. **Deck size and refresh:** 15 or 20, and whether it renews daily or is one-off.
 3. **Where the server runs:** Vercel, or a laptop tunnel for the demo.
 4. **Profile source:** count only jobs marked applied (my recommendation, it matches what you described), or count right swipes too.
 5. **Name:** `swipehire` is a placeholder.
+6. **Preferences step:** keep it in the first build, or cut it to save time. Recommendation: keep it, it protects the deck from wrong-city jobs.
+7. **After the deck:** new deck tomorrow, or only on a button press.
+8. **Interviewer (v1.1):** typing only or plus voice, and whether the "practice, not a test" framing is acceptable.

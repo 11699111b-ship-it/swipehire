@@ -9,7 +9,7 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - The LLM never originates a fact about the resume or a job (same rule as the jobagent project). Models return indices or structured fields; code reads the words.
 - Keys (hirist, LLM) live only in the API's environment, never in the app or the repo. `.env` is gitignored.
 - The app reads jobs from the ingested `data/jobs.json` via the API, never from the MCP at demo time.
-- Do not hardcode product values (deck size, refresh rule). They are open decisions in PLAN.md section 12.
+- Do not hardcode product values (deck size, refresh rule). They are open decisions in PLAN.md section 15.
 - Keep docs current in the same change as the code.
 
 ## Layout
@@ -19,10 +19,10 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - `docs/` plan, wireframes, prototypes
 
 ## Status (update every session)
-- Stage: wireframes drawn, awaiting owner review. No product code yet.
+- Stage: plan v2 and wireframes v2 drawn, awaiting owner review. No product code yet.
 - Done: Expo SDK 58 scaffold in `apps/mobile`, plan (`docs/PLAN.md`), wireframes (`docs/wireframes/index.html`, copy at `~/Downloads/swipehire-wireframes.html`).
-- Next: owner approves wireframes, then clickable prototypes, then approval of prototypes, then build in the order in PLAN.md section 11.
-- Blocked on: hirist MCP key (owner connects it with `claude mcp add`; never paste keys in chat), and the open decisions in PLAN.md section 12.
+- Next: owner approves wireframes v2, then clickable prototypes, then approval of prototypes, then build in the order in PLAN.md section 11.
+- Blocked on: hirist MCP key (owner connects it with `claude mcp add`; never paste keys in chat), and the open decisions in PLAN.md section 15.
 
 ## Process rules
 - Owner approves in order: plan, wireframes, prototypes. No product code before prototype approval.
@@ -36,3 +36,5 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Voice dropped: forced fit.
 - 2026-12-19 Apply opens the real hirist job page in the in-app browser; user answers "Did you apply?"; only that marks a job applied; profile built from applied jobs (owner to confirm vs also right swipes).
 - 2026-12-19 Wireframes: 5 screens (Start, Deck, Job detail, Shortlist, Profile) plus pop-ups (building deck, left-swipe reason, did-you-apply, end of deck, error, empty).
+- 2026-12-19 Wireframes v2: gap review (14 gaps), 15 user flows, new screens (check-what-we-read, preferences, settings, gap detail, closed job, login wall, pending banner, offline, low-fit deck). Corrected the privacy copy: the resume IS sent to the server and an AI model; say so.
+- 2026-12-19 AI interviewer added as v1.1 (after v1 works), framed as private practice because brief direction 04 objects to AI-generated JD tests. Typing vs voice open.
