@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Platform, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { Ionicons } from '@/components/icon';
 import { BRAND, LogoMark, Wordmark } from '@/components/logo';
 import { Banner, Button, T } from '@/components/ui';
 import { demoResume, parseResumeFile, parseResumeText, type ParsedResume } from '@/lib/api';

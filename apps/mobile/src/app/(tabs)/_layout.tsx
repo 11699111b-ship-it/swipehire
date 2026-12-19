@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@/components/icon';
 import { Tabs } from 'expo-router';
 import { useTheme } from '@/lib/theme';
 

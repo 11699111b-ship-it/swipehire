@@ -60,3 +60,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Resume upload on iPhone failed with "Couldn't reach the server" (multipart file:// never reached the API). Native now reads the file with expo-file-system/legacy and posts { fileBase64, name } JSON to /resume; web still uses multipart. Server caps base64 at 14 MB.
 - 2026-12-19 Icons showed as "?" boxes on iPhone after the font change. Ionicons.font is now preloaded in the root useFonts with Plus Jakarta Sans.
 - 2026-12-19 Light theme only (owner: "go back to white theme"). useTheme always returns light, status bar dark, app.json userInterfaceStyle light; the dark palette is kept in theme.ts.
+- 2026-12-19 Icons still "?" on iPhone after preloading Ionicons: likely clash with Expo Go's own "ionicons" font. All icons now come from components/icon.tsx, an Ionicons set registered under the private family "swipehire-ionicons" and preloaded in the root useFonts.
