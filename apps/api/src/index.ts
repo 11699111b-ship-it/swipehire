@@ -29,8 +29,13 @@ app.post("/resume", async (c) => {
     text = await fileToText(new Uint8Array(await file.arrayBuffer()), file.name);
   } else {
     const body = await c.req.json().catch(() => ({}));
-    if (typeof body.text !== "string") throw new HttpError(400, "Send { text } or a file.");
-    text = body.text.slice(0, 60_000);
+    if (typeof body.fileBase64 === "string" && typeof body.name === "string") {
+      if (body.fileBase64.length > 14_000_000) throw new HttpError(413, "That file is too big. Use a resume under 10 MB.");
+      text = await fileToText(new Uint8Array(Buffer.from(body.fileBase64, "base64")), body.name.slice(0, 200));
+    } else {
+      if (typeof body.text !== "string") throw new HttpError(400, "Send { text } or a file.");
+      text = body.text.slice(0, 60_000);
+    }
   }
   return c.json(await parseResumeText(text));
 });

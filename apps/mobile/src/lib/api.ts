@@ -1,3 +1,4 @@
+import { readAsStringAsync } from 'expo-file-system/legacy';
 import type { Cv, Prefs, ScoredJob } from './types';
 
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8790';
@@ -21,10 +22,14 @@ export type ParsedResume = { skills: string[]; years?: number; headline?: string
 export const parseResumeText = (text: string) => request<ParsedResume>('/resume', json({ text }));
 
 export async function parseResumeFile(file: { uri: string; name: string; mimeType?: string; webFile?: File }) {
-  const form = new FormData();
-  if (file.webFile) form.append('file', file.webFile, file.name);
-  else form.append('file', { uri: file.uri, name: file.name, type: file.mimeType ?? 'application/octet-stream' } as unknown as Blob);
-  return request<ParsedResume>('/resume', { method: 'POST', body: form });
+  if (file.webFile) {
+    const form = new FormData();
+    form.append('file', file.webFile, file.name);
+    return request<ParsedResume>('/resume', { method: 'POST', body: form });
+  }
+  // Multipart uploads of file:// URIs fail on iOS before reaching the server; send the bytes as base64 JSON.
+  const fileBase64 = await readAsStringAsync(file.uri, { encoding: 'base64' });
+  return request<ParsedResume>('/resume', json({ fileBase64, name: file.name }));
 }
 
 export type Sample = { name: string; cv: Cv; prefs: { roles: string[]; cities: string[]; workModes: string[] }; applications: { job_id: number; title: string; company: string; status: string; applied_on: string }[] };
