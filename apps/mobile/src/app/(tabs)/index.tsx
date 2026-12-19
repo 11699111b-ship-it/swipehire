@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { Logo } from '@/components/logo';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BehindCard, SwipeCard, type SwipeCommand } from '@/components/swipe-card';
 import { Button, Chip, T } from '@/components/ui';
@@ -59,8 +60,8 @@ export default function Deck() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 10, flex: 1 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <T size={22} weight="800">Today's deck</T>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Logo size={30} />
           <T color="mute" size={14} weight="600">{deck.length - left + (current ? 1 : 0)} / {deck.length}</T>
         </View>
         {active.length > 1 && (

@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Platform, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { BRAND, LogoMark, Wordmark } from '@/components/logo';
 import { Banner, Button, T } from '@/components/ui';
 import { demoResume, parseResumeFile, parseResumeText, sampleCandidate, type ParsedResume } from '@/lib/api';
 import { useStore } from '@/lib/store';
@@ -46,9 +48,19 @@ export default function Start() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }} keyboardShouldPersistTaps="handled">
-        <View style={{ marginTop: 28, gap: 8 }}>
-          <T size={30} weight="800">Find jobs that actually fit you</T>
-          <T size={15} color="mute">Upload your resume. Get a deck of real jobs, scored for you.</T>
+        <View style={{ marginTop: 20, gap: 12, alignItems: 'center' }}>
+          <LogoMark size={88} />
+          <Wordmark size={34} />
+          <T size={24} weight="800" style={{ textAlign: 'center', marginTop: 6 }}>Stop scrolling jobs that don't fit you</T>
+          <T size={15} color="mute" style={{ textAlign: 'center' }}>Real jobs, scored against your resume. Swipe to decide in seconds.</T>
+        </View>
+        <View style={{ gap: 10, backgroundColor: t.card, borderRadius: 16, borderWidth: 1, borderColor: t.line, padding: 14 }}>
+          {([['sparkles', 'Every job scored against your skills and experience'], ['heart', 'Swipe right to shortlist, left to skip'], ['call', 'Talk to each company\'s HR and hiring manager by voice'], ['trending-up', 'See your strengths and what to learn next']] as const).map(([icon, text]) => (
+            <View key={icon} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: t.okBg, alignItems: 'center', justifyContent: 'center' }}><Ionicons name={icon} size={18} color={BRAND} /></View>
+              <T size={15} style={{ flex: 1 }}>{text}</T>
+            </View>
+          ))}
         </View>
         {error && <Banner tone="bad">{error}</Banner>}
         {busy ? (
