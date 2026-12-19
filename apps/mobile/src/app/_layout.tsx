@@ -1,3 +1,4 @@
+import { useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme, View } from 'react-native';
@@ -25,13 +26,15 @@ function DidYouApply() {
 }
 
 export default function Root() {
+  const [fontsReady] = useFonts({ PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold });
   const dark = useColorScheme() === 'dark';
+  if (!fontsReady) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={dark ? DarkTheme : DefaultTheme}>
         <StatusBar style="auto" />
         <View style={{ flex: 1 }}>
-          <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal', headerTransparent: false, headerShadowVisible: false, headerStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' }, contentStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' } }}>
+          <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal', headerTitleStyle: { fontFamily: 'PlusJakartaSans_700Bold' }, headerTransparent: false, headerShadowVisible: false, headerStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' }, contentStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' } }}>
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="onboarding" options={{ headerShown: false }} />
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

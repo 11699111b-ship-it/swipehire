@@ -15,8 +15,8 @@ export function callHtml(c: CallInfo, t: Theme): string {
   const initials = c.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
   const first = c.name.split(' ')[0];
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<style>
-*{box-sizing:border-box;margin:0;font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><style>
+*{box-sizing:border-box;margin:0;font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:radial-gradient(120% 70% at 50% 30%, ${t.okBg} 0%, ${t.bg} 70%);color:${t.ink};overflow:hidden}
 body{display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
 .who{text-align:center;margin-top:8px}

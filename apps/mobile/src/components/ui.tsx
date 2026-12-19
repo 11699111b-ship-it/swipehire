@@ -4,10 +4,14 @@ import { bandColor, useTheme } from '@/lib/theme';
 
 export const useScale = () => { const { width } = useWindowDimensions(); return Math.min(Math.max(width / 390, 1), 1.2) * 1.1; };
 
+const FACES: Record<string, string> = { '300': 'PlusJakartaSans_400Regular', '400': 'PlusJakartaSans_400Regular', normal: 'PlusJakartaSans_400Regular', '500': 'PlusJakartaSans_500Medium', '600': 'PlusJakartaSans_600SemiBold', '700': 'PlusJakartaSans_700Bold', bold: 'PlusJakartaSans_700Bold', '800': 'PlusJakartaSans_800ExtraBold', '900': 'PlusJakartaSans_800ExtraBold' };
+// One family per weight: custom fonts on iOS ignore fontWeight.
+export const face = (weight: TextStyle['fontWeight'] = '400', size = 14): TextStyle => ({ fontFamily: FACES[String(weight)] ?? FACES['400'], letterSpacing: size >= 22 ? -0.4 : size >= 17 ? -0.2 : 0 });
+
 export function T({ children, size = 14, weight = '400', color, style, lines }: { children: ReactNode; size?: number; weight?: TextStyle['fontWeight']; color?: 'mute' | 'ok' | 'bad' | 'warn' | 'onInk'; style?: TextStyle; lines?: number }) {
   const t = useTheme();
   const k = useScale();
-  return <Text numberOfLines={lines} style={[{ fontSize: size * k, fontWeight: weight, color: color ? t[color] : t.ink }, style]}>{children}</Text>;
+  return <Text numberOfLines={lines} style={[{ fontSize: size * k, ...face(weight, size), lineHeight: size >= 17 ? undefined : Math.round(size * k * 1.45), color: color ? t[color] : t.ink }, style]}>{children}</Text>;
 }
 
 export function Button({ label, onPress, kind = 'fill', disabled, style }: { label: string; onPress: () => void; kind?: 'fill' | 'outline' | 'ghost' | 'danger'; disabled?: boolean; style?: ViewStyle }) {
@@ -18,7 +22,7 @@ export function Button({ label, onPress, kind = 'fill', disabled, style }: { lab
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress}
       style={({ pressed }) => [{ minHeight: 52, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, backgroundColor: fill ? t.ink : 'transparent', borderColor: disabled ? t.line : border, opacity: pressed ? 0.7 : 1 }, style]}>
-      <Text style={{ fontWeight: '700', fontSize: 16 * k, color: disabled ? t.line : fill ? t.onInk : kind === 'danger' ? t.bad : kind === 'ghost' ? t.mute : t.ink }}>{label}</Text>
+      <Text style={{ ...face('700', 16), fontSize: 16 * k, color: disabled ? t.line : fill ? t.onInk : kind === 'danger' ? t.bad : kind === 'ghost' ? t.mute : t.ink }}>{label}</Text>
     </Pressable>
   );
 }
@@ -29,7 +33,7 @@ export function Chip({ label, tone = 'plain', on, onPress }: { label: string; to
   const c = tone === 'ok' ? t.ok : tone === 'bad' ? t.bad : tone === 'warn' ? t.warn : t.mute;
   const body = (
     <View style={{ minHeight: onPress ? 40 : undefined, justifyContent: 'center', borderRadius: 999, borderWidth: 1, borderColor: on ? t.ink : tone === 'plain' ? t.line : c, backgroundColor: on ? t.ink : 'transparent', paddingHorizontal: 12, paddingVertical: 5 }}>
-      <Text style={{ fontSize: 13 * k, color: on ? t.onInk : tone === 'plain' ? t.ink : c }}>{label}</Text>
+      <Text style={{ ...face('600', 13), fontSize: 13 * k, color: on ? t.onInk : tone === 'plain' ? t.ink : c }}>{label}</Text>
     </View>
   );
   return onPress ? <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>{body}</Pressable> : body;
@@ -43,7 +47,7 @@ export function Ring({ job, size = 54 }: { job: { score: number; band: 'strong' 
   size = size * Math.min(k, 1.15);
   return (
     <View accessibilityLabel={`Score ${job.score} out of 10`} style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 5, borderColor: bandColor(t, job.band), alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontWeight: '800', fontSize: size * 0.32, color: t.ink }}>{job.score}<Text style={{ fontSize: size * 0.18, color: t.mute }}>/10</Text></Text>
+      <Text style={{ ...face('800', 22), fontSize: size * 0.32, color: t.ink }}>{job.score}<Text style={{ ...face('600'), fontSize: size * 0.18, color: t.mute }}>/10</Text></Text>
     </View>
   );
 }
@@ -53,9 +57,9 @@ export function Meter({ label, n, max, tone, onPress }: { label: string; n: numb
   const k = useScale();
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 }}>
-      <Text style={{ width: 150 * Math.min(k, 1.1), fontSize: 14 * k, color: t.ink }} numberOfLines={1}>{label}</Text>
+      <Text style={{ ...face('500'), width: 150 * Math.min(k, 1.1), fontSize: 14 * k, color: t.ink }} numberOfLines={1}>{label}</Text>
       <View style={{ flex: 1, height: 10, borderRadius: 6, backgroundColor: t.fill, overflow: 'hidden' }}><View style={{ width: `${(n / Math.max(max, 1)) * 100}%`, height: '100%', backgroundColor: t[tone] }} /></View>
-      <Text style={{ width: 26, textAlign: 'right', fontSize: 13 * k, color: t.mute }}>{n}</Text>
+      <Text style={{ ...face('600'), width: 26, textAlign: 'right', fontSize: 13 * k, color: t.mute }}>{n}</Text>
     </View>
   );
   return onPress ? <Pressable accessibilityRole="button" onPress={onPress}>{body}</Pressable> : body;
