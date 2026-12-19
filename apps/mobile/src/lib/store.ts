@@ -25,7 +25,7 @@ type State = {
   reset: () => void;
 };
 
-const emptyPrefs: Prefs = { roles: [], pausedRoles: [], cities: [], workModes: [] };
+const emptyPrefs: Prefs = { roles: [], pausedRoles: [], cities: [], workModes: ['Office'] };
 const initial = { cv: null, prefs: emptyPrefs, deck: [], swipes: {}, applied: {}, pending: null, lastSwiped: [] };
 
 export const useStore = create<State>()(

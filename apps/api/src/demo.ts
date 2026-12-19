@@ -35,7 +35,7 @@ B.Tech in Computer Science, 2020
 export const DEMO_PREFS = {
   roles: ["Senior Backend Engineer", "Platform Engineer"],
   cities: ["Bengaluru", "Hyderabad"],
-  workModes: [] as string[],
+  workModes: ["Office"] as string[],
 };
 
 type Profile = { name: string; cv: Cv; prefs: typeof DEMO_PREFS };

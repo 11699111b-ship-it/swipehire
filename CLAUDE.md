@@ -55,3 +55,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Job detail from the deck shows Skip / Save to shortlist (owner: Apply there was confusing). Apply / Mark as applied only appears once the job is shortlisted.
 - 2026-12-19 Voice agents are created in the background when a job is shortlisted (lib/prewarm.ts), so Call opens in under 0.1 s. Job description is shown as headings, bullets and 15 pt text.
 - 2026-12-19 Branding: green #1f8f5a, logo = two stacked job cards with a heart (components/logo.tsx; icon PNGs in assets/images). Home leads with the problem ("Stop scrolling jobs that don't fit you") and four value rows; the deck header shows the logo; a logo splash shows while loading.
+- 2026-12-19 Work mode defaults to On-site (owner). Stored as hirist value "Office", shown as "On-site" on cards. Demo deck stays at 60 jobs.
