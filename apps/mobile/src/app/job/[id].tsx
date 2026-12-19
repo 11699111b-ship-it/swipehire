@@ -6,6 +6,7 @@ import { openApply } from '@/lib/apply';
 import { useStore } from '@/lib/store';
 import { bandLabel, useTheme } from '@/lib/theme';
 import { goBack } from '@/lib/nav';
+import { TalkSection } from '@/components/talk';
 
 export default function JobDetail() {
   const t = useTheme();
@@ -34,6 +35,7 @@ export default function JobDetail() {
         {closed && <Banner tone="bad">This job is closed on hirist. You can't apply.</Banner>}
         {!job.url && !closed && !applied && <Banner>This posting comes from hirist's sample job data and has no live apply page. Apply wherever you normally would, then mark it applied here.</Banner>}
         <View style={{ backgroundColor: t.fill, borderRadius: 12, padding: 12 }}><T size={14}>Why {job.score}: {job.reason}</T></View>
+        <TalkSection job={job} unlocked={swiped?.dir === 'right' || !!applied} />
         <T size={14} weight="800">You match</T>
         <Chips>{job.matched.length ? job.matched.map((s) => <Chip key={s} label={s} tone="ok" />) : <T size={13} color="mute">None of the must-haves yet.</T>}{job.niceMatched.map((s) => <Chip key={s} label={s} tone="ok" />)}</Chips>
         <T size={14} weight="800">Missing</T>

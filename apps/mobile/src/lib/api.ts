@@ -34,3 +34,7 @@ export const sampleCandidate = () => request<Sample>('/sample-candidate', { meth
 export type DeckResponse = { jobs: ScoredJob[]; considered: number; ms: number; source: string };
 export const fetchDeck = (cv: Cv, prefs: Prefs) =>
   request<DeckResponse>('/deck', json({ cv: { skills: cv.skills, years: cv.years, headline: cv.headline }, prefs: { roles: prefs.roles.filter((r) => !prefs.pausedRoles.includes(r)), cities: prefs.cities, workModes: prefs.workModes } }));
+
+export type Persona = 'hr' | 'manager';
+export const voiceAgent = (job: { id: number; matched: string[]; missing: string[] }, persona: Persona, cv: Cv | null) =>
+  request<{ agentId: string; url: string; name?: string }>('/voice-agent', json({ jobId: job.id, persona, matched: job.matched, missing: job.missing, years: cv?.years, skills: cv?.skills ?? [], headline: cv?.headline }));

@@ -5,6 +5,7 @@ import { buildDeck, sampleCandidate } from "./deck.ts";
 import { demoResume, isDemo, loadSnapshot, saveSnapshot } from "./demo.ts";
 import { fileToText, HttpError, parseResumeText } from "./resume.ts";
 import type { Cv, Prefs } from "./score.ts";
+import { voiceAgent } from "./voice.ts";
 
 const app = new Hono();
 app.use("*", cors());
@@ -54,6 +55,19 @@ app.post("/deck", async (c) => {
     console.error("deck failed, serving the saved demo deck", (e as Error).message);
     return c.json({ jobs: snap.jobs, considered: snap.jobs.length, ms: Date.now() - started, source: "snapshot", savedAt: snap.savedAt });
   }
+});
+
+app.post("/voice-agent", async (c) => {
+  const body = await c.req.json().catch(() => null);
+  const jobId = Number(body?.jobId);
+  const persona = body?.persona;
+  if (!Number.isInteger(jobId) || (persona !== "hr" && persona !== "manager")) throw new HttpError(400, "Send { jobId, persona: 'hr' | 'manager' }.");
+  return c.json(await voiceAgent(jobId, persona, {
+    name: typeof body.name === "string" ? body.name.slice(0, 60) : undefined,
+    matched: strs(body.matched, 12), missing: strs(body.missing, 12),
+    years: typeof body.years === "number" ? body.years : undefined,
+    skills: strs(body.skills, 60), headline: typeof body.headline === "string" ? body.headline.slice(0, 120) : undefined,
+  }));
 });
 
 app.onError((err, c) => {
