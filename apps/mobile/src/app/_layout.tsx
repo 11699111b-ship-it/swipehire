@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Button, Sheet, T } from '@/components/ui';
 import { useAsk } from '@/lib/apply';
 import { jobsById, useStore } from '@/lib/store';
+import '@/lib/prewarm';
 
 function DidYouApply() {
   const { asking, ask } = useAsk();

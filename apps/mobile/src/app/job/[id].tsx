@@ -47,7 +47,14 @@ export default function JobDetail() {
           {job.honesty.stackSpecific && <Chip label="Stack is specific" tone="ok" />}
         </Chips>
         <T size={14} weight="800">From the posting</T>
-        <T size={13} color="mute" style={{ lineHeight: 20 }}>{desc}</T>
+        {desc.split(/\n+/).map((line) => line.trim()).filter(Boolean).map((line, i) => {
+          const bullet = /^[-*•·]\s*/.test(line);
+          const head = !bullet && line.length < 60 && /:$|^[A-Z][A-Za-z &/]+$/.test(line);
+          const text = line.replace(/^[-*•·]\s*/, '');
+          return head
+            ? <T key={i} size={16} weight="800" style={{ marginTop: 10 }}>{text.replace(/:$/, '')}</T>
+            : <View key={i} style={{ flexDirection: 'row', gap: 8 }}>{bullet && <T size={15}>•</T>}<T size={15} style={{ flex: 1, lineHeight: 23 }}>{text}</T></View>;
+        })}
       </ScrollView>
       <View style={{ flexDirection: 'row', gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: t.line, backgroundColor: t.card }}>
         {swiped?.dir === 'right' || applied ? (

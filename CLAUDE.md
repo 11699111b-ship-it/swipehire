@@ -53,3 +53,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Pushed screens use an opaque header (iOS 26 headers are translucent and drew over Settings content).
 
 - 2026-12-19 Job detail from the deck shows Skip / Save to shortlist (owner: Apply there was confusing). Apply / Mark as applied only appears once the job is shortlisted.
+- 2026-12-19 Voice agents are created in the background when a job is shortlisted (lib/prewarm.ts), so Call opens in under 0.1 s. Job description is shown as headings, bullets and 15 pt text.
