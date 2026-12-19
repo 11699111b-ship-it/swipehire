@@ -30,7 +30,7 @@ export default function Root() {
       <ThemeProvider value={dark ? DarkTheme : DefaultTheme}>
         <StatusBar style="auto" />
         <View style={{ flex: 1 }}>
-          <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+          <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal', headerTransparent: false, headerShadowVisible: false, headerStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' }, contentStyle: { backgroundColor: dark ? '#0f0f11' : '#f6f6f8' } }}>
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="onboarding" options={{ headerShown: false }} />
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

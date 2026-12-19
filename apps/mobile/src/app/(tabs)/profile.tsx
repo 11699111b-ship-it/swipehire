@@ -1,16 +1,27 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Banner, Button, Chip, Chips, Meter, T } from '@/components/ui';
-import { profileStats, useStore } from '@/lib/store';
+import { fetchThemes } from '@/lib/api';
+import { isShortlisted, profileStats, type ThemeGroup, useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
 export default function Profile() {
   const t = useTheme();
   const { cv, deck, applied, swipes, prefs } = useStore();
   const [role, setRole] = useState<string | null>(null);
-  const { jobs, strengths, gaps } = profileStats(deck, applied, role);
+  const [themes, setThemes] = useState<ThemeGroup[]>([]);
+  const [grouped, setGrouped] = useState(false);
+  const items = useMemo(() => [...new Set(deck.filter((j) => isShortlisted(j.id, swipes, applied)).flatMap((j) => [...j.matched, ...j.missing]))].sort(), [deck, swipes, applied]);
+  const itemsKey = items.join('|');
+  useEffect(() => {
+    if (items.length < 2) return;
+    let live = true;
+    fetchThemes(items).then((r) => { if (live) { setThemes(r.themes); setGrouped(r.grouped); } }).catch(() => {});
+    return () => { live = false; };
+  }, [itemsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { jobs, appliedCount, strengths, gaps } = profileStats(deck, applied, swipes, role, themes);
   const max = Math.max(jobs.length, 1);
   const skips = Object.values(swipes).filter((s) => s.dir === 'left' && s.reason);
   const reasons = ['Salary', 'Stack', 'Location', 'Company', 'Other'].map((r) => [r, skips.filter((s) => s.reason === r).length] as const).filter(([, n]) => n > 0);
@@ -38,17 +49,17 @@ export default function Profile() {
         {jobs.length === 0 ? (
           <View style={{ padding: 24, gap: 10, alignItems: 'center' }}>
             <T size={18} weight="800" style={{ textAlign: 'center' }}>Your strengths and gaps show up here</T>
-            <T color="mute" style={{ textAlign: 'center' }}>Apply to a job and mark it applied. We'll add up what each one said about you.</T>
-            <Button label="Open my shortlist" kind="outline" onPress={() => router.push('/(tabs)/shortlist')} style={{ alignSelf: 'stretch' }} />
+            <T color="mute" style={{ textAlign: 'center' }}>Swipe right on jobs you like. We add up what each one says about your resume.</T>
+            <Button label="Go to my deck" kind="outline" onPress={() => router.push('/(tabs)')} style={{ alignSelf: 'stretch' }} />
           </View>
         ) : (
           <>
-            <T size={12} color="mute">Based on the {jobs.length} job{jobs.length === 1 ? '' : 's'} you applied to{role ? ` as ${role}` : ''}</T>
-            {jobs.length === 1 && <Banner>Based on 1 job. Apply to more for a clearer picture.</Banner>}
-            <View style={card}><T size={14} weight="800">Strengths</T>{strengths.length ? strengths.map(([s, n]) => <Meter key={s} label={s} n={n} max={max} tone="ok" />) : <T size={13} color="mute">None matched yet.</T>}</View>
+            <T size={13} color="mute">Across your {jobs.length} shortlisted job{jobs.length === 1 ? '' : 's'}{appliedCount ? ` (${appliedCount} applied)` : ''}{role ? ` as ${role}` : ''}. Bars show how many of them ask for it.{grouped ? ' Similar skill names are grouped.' : ''}</T>
+            {jobs.length < 3 && <Banner>{`Based on ${jobs.length} job${jobs.length === 1 ? '' : 's'}. Shortlist a few more for a clearer picture.`}</Banner>}
+            <View style={card}><T size={16} weight="800">Strengths</T>{strengths.length ? strengths.map((g) => <Meter key={g.name} label={g.name} n={g.n} max={max} tone="ok" />) : <T size={13} color="mute">None matched yet.</T>}</View>
             <View style={card}>
-              <T size={14} weight="800">Gaps</T>
-              {gaps.length ? gaps.map(([s, n]) => <Meter key={s} label={s} n={n} max={max} tone="bad" onPress={() => router.push(`/gap/${encodeURIComponent(s)}`)} />) : <T size={13} color="mute">No missing must-haves. Nice.</T>}
+              <T size={16} weight="800">Gaps</T>
+              {gaps.length ? gaps.map((g) => <Meter key={g.name} label={g.name} n={g.n} max={max} tone="bad" onPress={() => router.push({ pathname: '/gap/[skill]', params: { skill: g.members.join('|'), name: g.name } })} />) : <T size={13} color="mute">No missing must-haves. Nice.</T>}
               {gaps.length > 0 && <T size={11} color="mute">Tap a gap to see which jobs it affected.</T>}
             </View>
           </>

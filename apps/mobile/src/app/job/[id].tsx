@@ -23,7 +23,7 @@ export default function JobDetail() {
 
   return (
     <SafeAreaView edges={['bottom']} style={{ flex: 1, backgroundColor: t.bg }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, gap: 12 }}>
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
           <Ring job={job} />
           <View style={{ flex: 1 }}>

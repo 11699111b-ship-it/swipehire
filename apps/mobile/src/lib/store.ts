@@ -63,12 +63,30 @@ export function useHydrated(): boolean {
 
 export const jobsById = (deck: ScoredJob[]) => new Map(deck.map((j) => [j.id, j]));
 
-export function profileStats(deck: ScoredJob[], applied: Record<number, number>, role: string | null) {
-  const jobs = deck.filter((j) => applied[j.id] && (!role || j.role === role));
-  const count = (pick: (j: ScoredJob) => string[]) => {
-    const m = new Map<string, number>();
-    for (const j of jobs) for (const s of new Set(pick(j))) m.set(s, (m.get(s) ?? 0) + 1);
-    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+export type ThemeGroup = { name: string; kind: string; members: string[] };
+export type ThemeCount = { name: string; kind: string; members: string[]; n: number };
+
+export const isShortlisted = (id: number, swipes: Record<number, { dir: string }>, applied: Record<number, number>) => !!applied[id] || swipes[id]?.dir === 'right';
+
+export function profileStats(deck: ScoredJob[], applied: Record<number, number>, swipes: Record<number, { dir: string }>, role: string | null, themes: ThemeGroup[] = []) {
+  const jobs = deck.filter((j) => isShortlisted(j.id, swipes, applied) && (!role || j.role === role));
+  const themeOf = new Map<string, ThemeGroup>();
+  for (const th of themes) for (const m of th.members) themeOf.set(m, th);
+  const count = (pick: (j: ScoredJob) => string[]): ThemeCount[] => {
+    const m = new Map<string, ThemeCount>();
+    for (const j of jobs) {
+      const seen = new Set<string>();
+      for (const s of pick(j)) {
+        const th = themeOf.get(s) ?? { name: s, kind: 'skill', members: [s] };
+        if (seen.has(th.name)) continue;
+        seen.add(th.name);
+        const c = m.get(th.name) ?? { name: th.name, kind: th.kind, members: [], n: 0 };
+        c.n++; if (!c.members.includes(s)) c.members.push(s);
+        m.set(th.name, c);
+      }
+    }
+    return [...m.values()].sort((a, b) => b.n - a.n).slice(0, 8);
   };
-  return { jobs, strengths: count((j) => j.matched), gaps: count((j) => j.missing) };
+  const appliedCount = jobs.filter((j) => applied[j.id]).length;
+  return { jobs, appliedCount, strengths: count((j) => j.matched), gaps: count((j) => j.missing) };
 }

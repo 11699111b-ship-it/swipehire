@@ -6,6 +6,7 @@ import { demoResume, isDemo, loadSnapshot, saveSnapshot } from "./demo.ts";
 import { fileToText, HttpError, parseResumeText } from "./resume.ts";
 import type { Cv, Prefs } from "./score.ts";
 import { voiceAgent } from "./voice.ts";
+import { groupThemes } from "./themes.ts";
 
 const app = new Hono();
 app.use("*", cors());
@@ -55,6 +56,11 @@ app.post("/deck", async (c) => {
     console.error("deck failed, serving the saved demo deck", (e as Error).message);
     return c.json({ jobs: snap.jobs, considered: snap.jobs.length, ms: Date.now() - started, source: "snapshot", savedAt: snap.savedAt });
   }
+});
+
+app.post("/themes", async (c) => {
+  const body = await c.req.json().catch(() => null);
+  return c.json(await groupThemes(strs(body?.items, 200)));
 });
 
 app.post("/voice-agent", async (c) => {

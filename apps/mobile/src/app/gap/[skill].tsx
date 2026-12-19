@@ -1,20 +1,23 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Ring, T } from '@/components/ui';
-import { useStore } from '@/lib/store';
+import { isShortlisted, useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
 export default function GapDetail() {
   const t = useTheme();
-  const { skill } = useLocalSearchParams<{ skill: string }>();
-  const name = decodeURIComponent(skill ?? '');
-  const { deck, applied } = useStore();
-  const jobs = deck.filter((j) => applied[j.id] && j.missing.includes(name));
-  const total = deck.filter((j) => applied[j.id]).length;
+  const { skill, name: label } = useLocalSearchParams<{ skill: string; name?: string }>();
+  const members = decodeURIComponent(skill ?? '').split('|').filter(Boolean);
+  const name = label ?? members[0] ?? '';
+  const { deck, applied, swipes } = useStore();
+  const mine = deck.filter((j) => isShortlisted(j.id, swipes, applied));
+  const jobs = mine.filter((j) => j.missing.some((m) => members.includes(m)));
+  const total = mine.length;
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: 16, gap: 12 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: 16, gap: 12 }}>
       <T size={26} weight="800">{name}</T>
-      <T color="mute">Missing in {jobs.length} of {total} jobs you applied to</T>
+      <T color="mute">Missing in {jobs.length} of your {total} shortlisted jobs</T>
+      {members.length > 1 && <T size={13} color="mute">The postings call it: {members.join(', ')}</T>}
       <T size={14} weight="800">Jobs it affected</T>
       {jobs.map((j) => (
         <Pressable key={j.id} accessibilityRole="button" onPress={() => router.push(`/job/${j.id}`)} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: t.card, borderRadius: 14, borderWidth: 1, borderColor: t.line, padding: 12 }}>
