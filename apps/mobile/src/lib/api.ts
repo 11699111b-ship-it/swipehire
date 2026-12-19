@@ -28,6 +28,7 @@ export async function parseResumeFile(file: { uri: string; name: string; mimeTyp
 }
 
 export type Sample = { name: string; cv: Cv; prefs: { roles: string[]; cities: string[]; workModes: string[] }; applications: { job_id: number; title: string; company: string; status: string; applied_on: string }[] };
+export const demoResume = () => request<Sample>('/demo-resume', { method: 'POST' });
 export const sampleCandidate = () => request<Sample>('/sample-candidate', { method: 'POST' });
 
 export type DeckResponse = { jobs: ScoredJob[]; considered: number; ms: number; source: string };

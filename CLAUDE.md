@@ -23,6 +23,7 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - Run: API `cd apps/api && pnpm start` (:8790, all interfaces). App on a phone: `cd apps/mobile && EXPO_PUBLIC_API_URL=http://<Mac LAN IP>:8790 npx expo start`, scan the QR with Expo Go (same Wi-Fi). Web: add `--web`.
 - Keys in `apps/api/.env` (gitignored): hirist MCP, Divyam, ElevenLabs (added via `@elevenlabs/cli onboard`).
 - Next: voice agents (HR and hiring manager per company, mock interview) with ElevenLabs + Divyam, once the owner picks the voice mode.
+- Demo: Start screen leads with "Use the demo resume" (fictional Aarav Mehta, `apps/api/src/demo.ts`). The API pre-warms that deck at startup and saves it to `apps/api/data/demo-deck.json` (synthetic hirist data); if the MCP is down or rate-limited the demo resume and deck are served from that snapshot. MCP calls are capped at 4 in parallel with backoff on 429.
 - Open: deck size and refresh rule (`DECK_SIZE` env, default 20), apply URL pattern, backend host for use off the home Wi-Fi.
 
 ## Process rules
@@ -44,4 +45,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Build: scoring is deterministic (no LLM) and the API reads the MCP live with a cache, replacing the ingest-to-file plan. Faster, free and every point is explainable.
 - 2026-12-19 `hirist.com/j/<id>` returned a 404; MCP jobs have no apply URL. Apply link is an env setting, empty by default, with an honest "Mark as applied" fallback.
 - 2026-12-19 Voice is back for v1 (owner): at the end of the flow the user talks to the company's HR (questions about the company, from MCP data) and its hiring manager (mock interview), via ElevenLabs. Divyam uses Chat Completions. Personas are labelled AI practice.
-
+- 2026-12-19 Demo optimisation (owner request): built-in demo resume, warm cache, on-disk snapshot fallback, 429 backoff. The hirist MCP rate-limited (429) after many test runs, which is why.

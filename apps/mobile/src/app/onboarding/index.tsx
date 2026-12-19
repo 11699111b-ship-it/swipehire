@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Platform, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Banner, Button, T } from '@/components/ui';
-import { parseResumeFile, parseResumeText, sampleCandidate, type ParsedResume } from '@/lib/api';
+import { demoResume, parseResumeFile, parseResumeText, sampleCandidate, type ParsedResume } from '@/lib/api';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
@@ -34,12 +34,14 @@ export default function Start() {
     const f = res.assets[0];
     accept(await parseResumeFile({ uri: f.uri, name: f.name, mimeType: f.mimeType, webFile: Platform.OS === 'web' ? f.file : undefined }), f.name);
   });
-  const sample = () => run(async () => {
-    const s = await sampleCandidate();
-    setCv({ ...s.cv, fileName: `Sample candidate: ${s.name}` });
+  const loadSample = (load: typeof sampleCandidate, label: string) => run(async () => {
+    const s = await load();
+    setCv({ ...s.cv, fileName: `${label}: ${s.name}` });
     setPrefs({ roles: s.prefs.roles, cities: s.prefs.cities, workModes: s.prefs.workModes, pausedRoles: [] });
     router.push('/onboarding/check');
   });
+  const demo = () => loadSample(demoResume, 'Demo resume');
+  const sample = () => loadSample(sampleCandidate, 'Sample candidate');
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
@@ -53,7 +55,9 @@ export default function Start() {
           <View style={{ alignItems: 'center', padding: 40, gap: 12 }}><ActivityIndicator /><T color="mute">Reading your resume...</T></View>
         ) : (
           <>
-            <Button label="Upload your resume (PDF or Word)" onPress={pick} />
+            <Button label="Use the demo resume" onPress={demo} />
+            <T size={12} color="mute" style={{ textAlign: 'center', marginTop: -8 }}>Aarav Mehta, Senior Backend Engineer, 5 years. A made-up resume so you can see the app in seconds.</T>
+            <Button label="Upload your resume (PDF or Word)" kind="outline" onPress={pick} />
             {paste ? (
               <View style={{ gap: 10 }}>
                 <TextInput multiline value={text} onChangeText={setText} placeholder="Paste your resume text here" placeholderTextColor={t.mute}
@@ -62,7 +66,7 @@ export default function Start() {
                 <Button label="Use this text" disabled={text.trim().length < MIN_CHARS} onPress={() => run(async () => accept(await parseResumeText(text), 'Pasted text'))} />
               </View>
             ) : <Button label="Paste resume text instead" kind="ghost" onPress={() => setPaste(true)} />}
-            <Button label="Try with a sample candidate" kind="outline" onPress={sample} />
+            <Button label="Try with a sample candidate" kind="ghost" onPress={sample} />
           </>
         )}
         <T size={12} color="mute" style={{ textAlign: 'center' }}>Your resume is sent securely to read your skills and score jobs. It is not stored on our server.</T>

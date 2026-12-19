@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { buildDeck, sampleCandidate } from "./deck.ts";
+import { demoResume, isDemo, loadSnapshot, saveSnapshot } from "./demo.ts";
 import { fileToText, HttpError, parseResumeText } from "./resume.ts";
 import type { Cv, Prefs } from "./score.ts";
 
@@ -32,6 +33,8 @@ app.post("/resume", async (c) => {
   return c.json(await parseResumeText(text));
 });
 
+app.post("/demo-resume", async (c) => c.json(await demoResume()));
+
 app.post("/sample-candidate", async (c) => c.json(await sampleCandidate()));
 
 app.post("/deck", async (c) => {
@@ -40,8 +43,17 @@ app.post("/deck", async (c) => {
   const cv: Cv = { skills: strs(body.cv.skills, 200), years: typeof body.cv.years === "number" ? body.cv.years : undefined, headline: typeof body.cv.headline === "string" ? body.cv.headline.slice(0, 120) : undefined };
   const prefs: Prefs = { roles: strs(body.prefs?.roles, 5), cities: strs(body.prefs?.cities), workModes: strs(body.prefs?.workModes, 3) };
   const started = Date.now();
-  const { jobs, considered } = await buildDeck(cv, prefs, deckSize());
-  return c.json({ jobs, considered, ms: Date.now() - started, source: "hirist-mcp" });
+  const demo = await isDemo(cv);
+  try {
+    const { jobs, considered } = await buildDeck(cv, prefs, deckSize());
+    if (demo && jobs.length) await saveSnapshot(jobs);
+    return c.json({ jobs, considered, ms: Date.now() - started, source: "hirist-mcp" });
+  } catch (e) {
+    const snap = demo ? loadSnapshot() : null;
+    if (!snap) throw e;
+    console.error("deck failed, serving the saved demo deck", (e as Error).message);
+    return c.json({ jobs: snap.jobs, considered: snap.jobs.length, ms: Date.now() - started, source: "snapshot", savedAt: snap.savedAt });
+  }
 });
 
 app.onError((err, c) => {
@@ -51,4 +63,7 @@ app.onError((err, c) => {
 });
 
 const port = Number(process.env.PORT) || 8790;
-serve({ fetch: app.fetch, port, hostname: "0.0.0.0" }, () => console.log(`api on :${port}`));
+serve({ fetch: app.fetch, port, hostname: "0.0.0.0" }, () => {
+  console.log(`api on :${port}`);
+  demoResume().then((d) => buildDeck(d.cv, d.prefs, deckSize())).then(async (r) => { await saveSnapshot(r.jobs); console.log(`demo deck warmed and saved: ${r.jobs.length} jobs`); }).catch((e) => console.error("warm-up failed", e));
+});

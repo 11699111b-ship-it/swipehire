@@ -8,6 +8,19 @@ let ready: Promise<void> | undefined;
 let nextId = 10;
 const cache = new Map<string, { at: number; value: unknown }>();
 
+class RateLimited extends Error {
+  constructor(readonly waitMs: number) { super("hirist MCP 429"); }
+}
+
+const MAX_PARALLEL = 4;
+let active = 0;
+const waiting: (() => void)[] = [];
+async function slot<T>(fn: () => Promise<T>): Promise<T> {
+  if (active >= MAX_PARALLEL) await new Promise<void>((r) => waiting.push(r));
+  active++;
+  try { return await fn(); } finally { active--; waiting.shift()?.(); }
+}
+
 async function post(body: Record<string, unknown>, expectReply = true): Promise<any> {
   const res = await fetch(URL_, {
     method: "POST",
@@ -22,6 +35,7 @@ async function post(body: Record<string, unknown>, expectReply = true): Promise<
   });
   sessionId = res.headers.get("mcp-session-id") ?? sessionId;
   const text = await res.text();
+  if (res.status === 429) throw new RateLimited(Number(res.headers.get("retry-after")) * 1000 || 0);
   if (!res.ok) throw new Error(`hirist MCP ${res.status}`);
   if (!expectReply || !text.trim()) return null;
   const line = text.split("\n").find((l) => l.startsWith("data:"));
@@ -50,8 +64,15 @@ export async function callTool<T = any>(name: string, args: Record<string, unkno
     const text = (r.result?.content ?? []).map((c: { text?: string }) => c.text ?? "").join("\n");
     return JSON.parse(text);
   };
-  let value: T;
-  try { value = await run(); } catch (e) { sessionId = undefined; ready = undefined; value = await run(); }
+  let value: T | undefined;
+  for (let attempt = 1; value === undefined; attempt++) {
+    try { value = await slot(run); }
+    catch (e) {
+      if (attempt >= 3) throw e;
+      if (e instanceof RateLimited) await new Promise((r) => setTimeout(r, Math.min(e.waitMs || 1500 * attempt, 8000)));
+      else { sessionId = undefined; ready = undefined; }
+    }
+  }
 
   cache.set(key, { at: Date.now(), value });
   if (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value as string);
