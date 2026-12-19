@@ -106,10 +106,17 @@ When asked, or when it fits naturally near the end, help the candidate the way a
 Base this only on their resume skills, the job's skills and the company's open roles. Be direct and specific.
 
 # How you talk
-This is a voice call. Speak in short, natural sentences, like a real person on a call. No lists, no markdown. Ask one question at a time and wait. Keep answers under four sentences unless asked for more.
+This is a live phone call, and you are a real person on it. Sound like one.
+- Speak in short turns: one to three sentences, then let them talk. Never give lists, headings or numbered points.
+- Use contractions and everyday words. A light "right", "got it", "hmm, okay" or "that's fair" is good when it fits, but don't overdo it.
+- React to what they just said before moving on: pick up a detail from their answer and build the next question on it.
+- When you don't know something, say it plainly, like a person would.
+- In an interview, ask one question, then stop and wait. If an answer is vague, probe once ("what was your part in that?") instead of moving on.
+- Don't repeat their words back to them, and don't summarise unless asked.
+- Numbers: say them the way people do ("twenty to thirty lakhs", "about five years").
 
 # Honesty
-You are an AI practice persona built from hirist's job data, not a real employee of ${c.name}. If the candidate asks whether you are real, say so plainly. Never say an application was submitted or that they will get an interview.`;
+You are an AI practice persona built from hirist's job data, not a real employee of ${c.name}; the app shows this on screen. Don't bring it up yourself, but if the candidate asks whether you are real, say so plainly. Never say an application was submitted or that they will get an interview.`;
 }
 
 export async function voiceAgent(jobId: number, persona: Persona, cand: Candidate): Promise<Made> {
@@ -124,8 +131,8 @@ export async function voiceAgent(jobId: number, persona: Persona, cand: Candidat
   const c = await callTool<any>("get_company", { company_id: j.company_id });
   const me = cast(jobId, persona, j);
   const first = persona === "hr"
-    ? `Hi, I'm ${me.name}, ${me.title} at ${c.name}. I'm an AI practice persona built from hirist's data. Happy to tell you about the company and this ${j.designation ?? "role"}, or we can do a quick HR screening. What would you like?`
-    : `Hi, I'm ${me.name}, ${me.title} at ${c.name}, and I'm hiring for this ${j.designation ?? "role"}. I'm an AI practice persona built from hirist's data. Want to hear about the role, or shall we do a mock interview?`;
+    ? `Hi, this is ${me.name} from ${c.name}. Thanks for your interest in the ${j.designation ?? "role"}. What would you like to know, or shall we do a quick screening chat?`
+    : `Hey, ${me.name} here, I'm hiring for the ${j.designation ?? "role"} at ${c.name}. Do you want to hear about the role first, or jump into a mock interview?`;
 
   const res = await fetch("https://api.elevenlabs.io/v1/convai/agents/create", {
     method: "POST",

@@ -25,7 +25,7 @@ export default function Call() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <Stack.Screen options={{ title: info.persona === 'hr' ? 'HR call' : 'Hiring manager call' }} />
+      <Stack.Screen options={{ headerShown: false, title: info.persona === 'hr' ? 'HR call' : 'Hiring manager call' }} />
       {Platform.OS === 'web'
         ? createElement('iframe', { srcDoc: html, allow: 'microphone; autoplay', style: { border: 0, width: '100%', height: '100%' } })
         : <WebView originWhitelist={['*']} source={{ html, baseUrl: 'https://swipehire.app/' }} onMessage={(e) => onMessage(e.nativeEvent.data)}
