@@ -8,7 +8,8 @@
     "scheme": "swipehire",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.ianuragindia.swipehire"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +25,12 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -37,6 +43,21 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "owner": "ianuragindia",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": false
+      },
+      "eas": {
+        "projectId": "6f57becb-7227-48d4-a691-cd3cd6846e61"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6f57becb-7227-48d4-a691-cd3cd6846e61"
     }
   }
 }
