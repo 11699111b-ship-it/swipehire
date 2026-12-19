@@ -37,4 +37,4 @@ export const fetchDeck = (cv: Cv, prefs: Prefs) =>
 
 export type Persona = 'hr' | 'manager';
 export const voiceAgent = (job: { id: number; matched: string[]; missing: string[] }, persona: Persona, cv: Cv | null) =>
-  request<{ agentId: string; url: string; name?: string }>('/voice-agent', json({ jobId: job.id, persona, matched: job.matched, missing: job.missing, years: cv?.years, skills: cv?.skills ?? [], headline: cv?.headline }));
+  request<{ agentId: string; url: string; name: string; title: string }>('/voice-agent', json({ jobId: job.id, persona, matched: job.matched, missing: job.missing, years: cv?.years, skills: cv?.skills ?? [], headline: cv?.headline }));

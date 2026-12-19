@@ -46,10 +46,11 @@ async function brain(): Promise<Record<string, unknown>> {
   const id = await secretId();
   if (!id) return { llm: FALLBACK_LLM };
   const base = (process.env.DIVYAM_BASE_URL || "https://api.preview.divyam.ai/v1").replace(/\/$/, "");
-  return { llm: "custom-llm", custom_llm: { url: `${base}/chat/completions`, model_id: process.env.DIVYAM_MODEL || "divyam-as/claude-opus-5-5", api_key: { secret_id: id }, api_type: "chat_completions" } };
+  return { llm: "custom-llm", custom_llm: { url: base, model_id: process.env.DIVYAM_MODEL || "divyam-as/claude-opus-5-5", api_key: { secret_id: id }, api_type: "chat_completions" } };
 }
 const MAX_AGENTS = 200;
-const agents = new Map<string, string>();
+type Made = { agentId: string; url: string; name: string; title: string };
+const agents = new Map<string, Made>();
 
 const clip = (v: unknown, n: number) => JSON.stringify(v ?? null).slice(0, n);
 
@@ -111,12 +112,12 @@ This is a voice call. Speak in short, natural sentences, like a real person on a
 You are an AI practice persona built from hirist's job data, not a real employee of ${c.name}. If the candidate asks whether you are real, say so plainly. Never say an application was submitted or that they will get an interview.`;
 }
 
-export async function voiceAgent(jobId: number, persona: Persona, cand: Candidate): Promise<{ agentId: string; url: string; name?: string; title?: string }> {
+export async function voiceAgent(jobId: number, persona: Persona, cand: Candidate): Promise<Made> {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new HttpError(503, "Voice is not set up on the server.");
   const cacheKey = `${jobId}:${persona}:${cand.skills.join("|")}`;
   const cached = agents.get(cacheKey);
-  if (cached) return { agentId: cached, url: talkUrl(cached) };
+  if (cached) return cached;
 
   const j = await callTool<any>("get_job", { job_id: jobId });
   if (!j?.company_id) throw new HttpError(404, "That job was not found.");
@@ -143,9 +144,10 @@ export async function voiceAgent(jobId: number, persona: Persona, cand: Candidat
     console.error("elevenlabs create agent failed", res.status, JSON.stringify(body).slice(0, 300));
     throw new HttpError(502, "Could not start the voice call. Try again.");
   }
-  agents.set(cacheKey, body.agent_id);
+  const made: Made = { agentId: body.agent_id, url: talkUrl(body.agent_id), name: me.name, title: me.title };
+  agents.set(cacheKey, made);
   if (agents.size > MAX_AGENTS) agents.delete(agents.keys().next().value as string);
-  return { agentId: body.agent_id, url: talkUrl(body.agent_id), name: me.name, title: me.title };
+  return made;
 }
 
 const talkUrl = (id: string) => `https://elevenlabs.io/app/talk-to?agent_id=${id}`;

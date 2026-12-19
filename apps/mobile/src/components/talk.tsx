@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { voiceAgent, type Persona } from '@/lib/api';
@@ -21,7 +21,7 @@ export function TalkSection({ job, unlocked }: { job: ScoredJob; unlocked: boole
 
   const call = async (p: Persona) => {
     setBusy(p); setError(null);
-    try { const { url } = await voiceAgent(job, p, cv); await WebBrowser.openBrowserAsync(url); }
+    try { const a = await voiceAgent(job, p, cv); router.push({ pathname: '/call', params: { agentId: a.agentId, name: a.name, title: a.title, company: job.company, persona: p } }); }
     catch (e) { setError(e instanceof Error ? e.message : 'Could not start the call.'); }
     finally { setBusy(null); }
   };
