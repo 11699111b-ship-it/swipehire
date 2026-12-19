@@ -47,15 +47,16 @@ export default function Shortlist() {
           </View>
         )}
         {rows.map((j) => (
-          <Pressable key={j.id} accessibilityRole="button" onPress={() => router.push(`/job/${j.id}`)} onLongPress={() => setMenu(j)}
-            style={{ flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: t.card, borderRadius: 14, borderWidth: 1, borderColor: t.line, padding: 12 }}>
-            <Ring job={j} size={42} />
-            <View style={{ flex: 1 }}>
-              <T size={14} weight="700" lines={2}>{j.title}</T>
-              <T size={12} color="mute" lines={1}>{j.company}{applied[j.id] ? ` · Applied ${new Date(applied[j.id]).toLocaleDateString()}` : ''}</T>
-            </View>
+          <View key={j.id} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: t.card, borderRadius: 14, borderWidth: 1, borderColor: t.line, padding: 12 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`${j.title} at ${j.company}`} onPress={() => router.push(`/job/${j.id}`)} onLongPress={() => setMenu(j)} style={{ flex: 1, flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+              <Ring job={j} size={42} />
+              <View style={{ flex: 1 }}>
+                <T size={14} weight="700" lines={2}>{j.title}</T>
+                <T size={12} color="mute" lines={1}>{j.company}{applied[j.id] ? ` · Applied ${new Date(applied[j.id]).toLocaleDateString()}` : ''}</T>
+              </View>
+            </Pressable>
             {applied[j.id] ? <Chip label="Applied" tone="ok" onPress={() => setMenu(j)} /> : pending === j.id ? <Chip label="Pending" tone="warn" /> : <Chip label="Apply" onPress={() => openApply(j)} />}
-          </Pressable>
+          </View>
         ))}
       </ScrollView>
       <Sheet visible={!!menu} onClose={() => setMenu(null)}>
