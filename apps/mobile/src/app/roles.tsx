@@ -5,6 +5,7 @@ import { Button, Chip, Sheet, T } from '@/components/ui';
 import { fetchDeck } from '@/lib/api';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
+import { goBack } from '@/lib/nav';
 
 export default function Roles() {
   const t = useTheme();
@@ -25,9 +26,9 @@ export default function Roles() {
 
   const save = (rebuild: boolean) => async () => {
     setPrefs(draft);
-    if (!rebuild || !cv) return router.back();
+    if (!rebuild || !cv) return goBack();
     setBusy(true); setError(null);
-    try { const res = await fetchDeck(cv, draft); if (res.jobs.length) setDeck(res.jobs); router.back(); }
+    try { const res = await fetchDeck(cv, draft); if (res.jobs.length) setDeck(res.jobs); goBack(); }
     catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); setBusy(false); }
   };
 
@@ -50,7 +51,7 @@ export default function Roles() {
         </View>
         {error && <T color="bad" size={13}>{error}</T>}
       </ScrollView>
-      <View style={{ padding: 16 }}><Button label={busy ? 'Updating deck...' : 'Save'} disabled={!valid || busy} onPress={() => (changed ? setAsk(true) : router.back())} /></View>
+      <View style={{ padding: 16 }}><Button label={busy ? 'Updating deck...' : 'Save'} disabled={!valid || busy} onPress={() => (changed ? setAsk(true) : goBack())} /></View>
       <Sheet visible={ask} onClose={() => setAsk(false)}>
         <T size={17} weight="700">Update your deck for these roles?</T>
         <T size={13} color="mute">We will find and score jobs for your roles. Your swipes, shortlist and applied jobs stay.</T>

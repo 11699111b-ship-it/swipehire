@@ -6,6 +6,7 @@ import { Button, T } from '@/components/ui';
 import { fetchDeck } from '@/lib/api';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
+import { goBack } from '@/lib/nav';
 
 export default function Building() {
   const t = useTheme();
@@ -32,7 +33,7 @@ export default function Building() {
           <T size={22} weight="800">{empty ? 'No jobs matched yet' : "Couldn't build your deck"}</T>
           <T color="mute">{empty ? 'Nothing in the job data matched those roles and places. Try broader roles or fewer filters.' : error}</T>
           {!empty && <Button label="Try again" onPress={build} />}
-          <Button label={empty ? 'Change my preferences' : 'Back'} kind="outline" onPress={() => router.back()} />
+          <Button label={empty ? 'Change my preferences' : 'Back'} kind="outline" onPress={() => goBack()} />
         </View>
       ) : (
         <View style={{ alignItems: 'center', gap: 14 }}>

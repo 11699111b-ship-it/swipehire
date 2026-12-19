@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Chip, Chips, T } from '@/components/ui';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
+import { goBack } from '@/lib/nav';
 
 const MODES = [['On-site', 'Office'], ['Hybrid', 'Hybrid'], ['Remote', 'Remote']] as const;
 
@@ -31,7 +32,7 @@ export default function Prefs() {
   const setPrefs = useStore((s) => s.setPrefs);
   const editing = !!useStore((s) => s.deck.length);
   const toggle = (m: string) => setPrefs({ workModes: prefs.workModes.includes(m) ? prefs.workModes.filter((x) => x !== m) : [...prefs.workModes, m] });
-  const go = () => (editing ? router.back() : router.push('/onboarding/building'));
+  const go = () => (editing ? goBack() : router.push('/onboarding/building'));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>

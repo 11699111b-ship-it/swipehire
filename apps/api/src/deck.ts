@@ -28,14 +28,22 @@ async function inChunks<T, R>(items: T[], size: number, fn: (x: T) => Promise<R>
 
 export async function buildDeck(cv: Cv, prefs: Prefs, size: number): Promise<{ jobs: ScoredJob[]; considered: number }> {
   const results = await Promise.all(searches(cv, prefs).map(async (s) => ({ role: s.role, rows: (await callTool<{ results: Compact[] }>("search_jobs", s.args)).results })));
-  const pool = new Map<number, { role: string; overlap: number }>();
   const have = new Set(cv.skills.map((s) => s.toLowerCase()));
+  const roles = [...new Set(results.map((r) => r.role))];
+  const claimed = new Set<number>();
+  const byRole = new Map<string, [number, number][]>();
   for (const { role, rows } of results) for (const r of rows) {
-    if (pool.has(r.id)) continue;
+    if (claimed.has(r.id)) continue;
+    claimed.add(r.id);
     const skills = r.skills.split(",").map((s) => s.trim().toLowerCase());
-    pool.set(r.id, { role, overlap: skills.filter((s) => have.has(s)).length / Math.max(skills.length, 1) });
+    const overlap = skills.filter((s) => have.has(s)).length / Math.max(skills.length, 1);
+    byRole.set(role, [...(byRole.get(role) ?? []), [r.id, overlap]]);
   }
-  const picked = [...pool.entries()].sort((a, b) => b[1].overlap - a[1].overlap).slice(0, MAX_DETAIL);
+  const share = Math.ceil(MAX_DETAIL / Math.max(roles.length, 1));
+  const picked: [number, { role: string }][] = [];
+  for (const role of roles)
+    for (const [id] of (byRole.get(role) ?? []).sort((x, y) => y[1] - x[1]).slice(0, share)) picked.push([id, { role }]);
+  const pool = claimed;
 
   const details = await inChunks(picked, 10, async ([id, meta]) => {
     const j = await callTool<RawJob & { skills: string[] }>("get_job", { job_id: id });
@@ -51,8 +59,13 @@ export async function buildDeck(cv: Cv, prefs: Prefs, size: number): Promise<{ j
     seen.add(dedupe);
     scored.push(scoreJob(cv, prefs, j, role));
   }
-  scored.sort((a, b) => b.score - a.score || Number(b.honesty.salaryStated) - Number(a.honesty.salaryStated));
-  return { jobs: scored.slice(0, size), considered: pool.size };
+  const rank = (a: ScoredJob, b: ScoredJob) => b.score - a.score || Number(b.honesty.salaryStated) - Number(a.honesty.salaryStated);
+  scored.sort(rank);
+  const quota = Math.ceil(size / Math.max(roles.length, 1));
+  const chosen = new Set<ScoredJob>();
+  for (const role of roles) for (const j of scored.filter((x) => x.role === role).slice(0, quota)) chosen.add(j);
+  for (const j of scored) if (chosen.size < size) chosen.add(j);
+  return { jobs: [...chosen].sort(rank).slice(0, size), considered: pool.size };
 }
 
 export async function sampleCandidate() {

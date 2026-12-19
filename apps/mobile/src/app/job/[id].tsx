@@ -5,6 +5,7 @@ import { Banner, Button, Chip, Chips, placeText, Ring, salaryText, T } from '@/c
 import { openApply } from '@/lib/apply';
 import { useStore } from '@/lib/store';
 import { bandLabel, useTheme } from '@/lib/theme';
+import { goBack } from '@/lib/nav';
 
 export default function JobDetail() {
   const t = useTheme();
@@ -47,7 +48,7 @@ export default function JobDetail() {
         <T size={13} color="mute" style={{ lineHeight: 20 }}>{desc}</T>
       </ScrollView>
       <View style={{ flexDirection: 'row', gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: t.line, backgroundColor: t.card }}>
-        {!swiped && <Button label="Skip" kind="ghost" style={{ flex: 1 }} onPress={() => { swipe(job.id, 'left'); router.back(); }} />}
+        {!swiped && <Button label="Skip" kind="ghost" style={{ flex: 1 }} onPress={() => { swipe(job.id, 'left'); goBack(); }} />}
         <Button label={applied ? 'Applied' : closed ? 'Apply unavailable' : job.url ? 'Apply on hirist' : 'Mark as applied'} disabled={closed || !!applied} style={{ flex: 2.2 }} onPress={() => openApply(job)} />
       </View>
     </SafeAreaView>
@@ -56,5 +57,5 @@ export default function JobDetail() {
 
 function Screen404() {
   const t = useTheme();
-  return <View style={{ flex: 1, backgroundColor: t.bg, padding: 24, justifyContent: 'center' }}><T size={18} weight="800" style={{ textAlign: 'center' }}>That job isn't in your deck.</T><Button label="Back" onPress={() => router.back()} style={{ marginTop: 12 }} /></View>;
+  return <View style={{ flex: 1, backgroundColor: t.bg, padding: 24, justifyContent: 'center' }}><T size={18} weight="800" style={{ textAlign: 'center' }}>That job isn't in your deck.</T><Button label="Back" onPress={() => goBack()} style={{ marginTop: 12 }} /></View>;
 }
