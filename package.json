@@ -1,0 +1,9 @@
+{
+  "name": "swipehire",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "mobile": "pnpm --filter mobile start",
+    "api": "pnpm --filter api dev"
+  }
+}
