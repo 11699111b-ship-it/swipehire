@@ -5,11 +5,11 @@ Hackathon project (hirist MCP, submission 2026-12-19 18:00 IST). iOS app on Expo
 Read `docs/PLAN.md` first. Wireframes and prototypes are approved by the owner before product code.
 
 ## Rules
-- The hirist MCP is read-only. Never claim an application was submitted; right swipe means "interested".
+- The hirist MCP is read-only. Never claim an application was submitted. Right swipe means "interested"; Apply opens the hirist job page in the in-app browser, and only the user's answer to "Did you apply?" marks a job applied.
 - The LLM never originates a fact about the resume or a job (same rule as the jobagent project). Models return indices or structured fields; code reads the words.
 - Keys (hirist, LLM) live only in the API's environment, never in the app or the repo. `.env` is gitignored.
 - The app reads jobs from the ingested `data/jobs.json` via the API, never from the MCP at demo time.
-- Do not hardcode product values (deck size, refresh rule). They are open decisions in PLAN.md section 11.
+- Do not hardcode product values (deck size, refresh rule). They are open decisions in PLAN.md section 12.
 - Keep docs current in the same change as the code.
 
 ## Layout

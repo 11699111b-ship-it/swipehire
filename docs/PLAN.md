@@ -1,119 +1,106 @@
-# SwipeHire - architecture and product plan
+# SwipeHire: plan
 
-Working name. Status: plan awaiting approval. No wireframes yet; they follow this plan, then prototypes are approved before product code.
+Working name. Status: waiting for your approval. After that come wireframes, then prototypes. Nothing is built until you approve the prototypes.
 
-Deadline: submission 18:00 IST on 2026-12-19. Build window about 2.5 hours once approved.
+Submission: 18:00 IST, 19 Dec 2026. Build time once approved: about 2.5 hours.
 
-## 1. Intent
+## 1. What it is
 
-Hackathon brief: build on the hirist MCP (read-only jobs and job-seeker profiles) something that solves job search for the builder. SwipeHire is an iOS app where a candidate uploads a resume and gets a small daily deck of 15-20 real hirist jobs, each scored against their resume. Swiping right means "interested"; swiping left means "not for me". The swipes feed a profile that shows the cumulative strengths and gaps across the jobs they chose.
+An iPhone app that shows you a small deck of real hirist jobs, each scored against your resume. Swipe right on the ones you want, then apply on hirist. Your profile builds up a picture of your strengths and gaps across the jobs you applied to.
 
-Brief directions covered: 01 (jobs that fit, not keyword match), 05 (honesty flags on each card). 02 is addressed by the profile page. 03 and 04 are out of scope.
+Brief directions it covers: **01** jobs that really fit, **05** honest postings. The profile also helps with 02 (standing out).
 
-## 2. Goals, non-goals, anti-goals
+## 2. The user journey
 
-Goals
-- Deck of at most 20 jobs, ordered by fit score, each with a one-line reason.
-- Resume upload and parsing on the phone's file picker.
-- Profile page with cumulative strengths and gaps across right-swiped jobs, updating as you swipe.
-- Honesty flag on every card (salary stated or not, stack specific or vague).
+1. **Upload your resume.** The app reads it and builds your deck.
+2. **Swipe.** You see up to 20 jobs, best fit first. Right is "interested". Left is "not for me".
+3. **Check a job.** Tap a card to see why it scored the way it did, what you match and what's missing.
+4. **Apply.** On a shortlisted job, tap **Apply on hirist**. The real job page opens inside the app and you apply there.
+5. **Confirm.** When you come back, the app asks "Did you apply?". Only your answer marks a job as applied.
+6. **See your profile.** It shows your strengths and gaps across all the jobs you applied to.
 
-Non-goals
-- Applying to jobs. The MCP is read-only, so a right swipe is "interested" and the shortlist links out to the hirist job.
-- Accounts, login, multi-device sync, notifications, payments.
-- Voice. Removed on 2026-12-19: forced fit.
-- Android and web polish. iOS via Expo Go is the target.
+## 3. Screens
 
-Anti-goals (a failure even if it runs)
-- The LLM inventing resume facts or job facts. Same rule as jobagent.
-- A deck full of keyword matches that do not fit.
-- A demo that breaks because the MCP or the LLM was slow.
-
-## 3. System shape
-
-```
-hirist MCP --(ingest script, run once)--> data/jobs.json
-                                              |
-Phone (Expo app) <--HTTPS--> API (Hono) ---- jobs.json (read)
-                               |
-                               +-- LLM provider (resume parse, batch scoring)
-```
-
-Why a backend at all: the LLM key and the hirist key must never ship inside an iOS app, and scoring 20 jobs needs one batched model call. The backend is small and stateless.
-
-Why ingest-then-read: the MCP is read-only and may be slow or rate-limited. A one-off script pulls jobs into a file, and the app never touches the MCP at demo time.
-
-State: the phone keeps the resume text, the scored deck, the swipes and the profile in local storage. No database. The server keeps nothing per user.
-
-## 4. Components
-
-| Component | Responsibility | Notes |
+| # | Screen | What you do there |
 |---|---|---|
-| `scripts/ingest` | Pull jobs from the hirist MCP into `data/jobs.json`; dedupe by id; stamp fetched-at | Needs the personal key. Run first; it shows what the real fields are. |
-| `apps/api` | `POST /resume` (file text in, parsed CV out), `POST /deck` (CV + preferences in, scored jobs out), `GET /health` | Hono. Holds all keys. Deployed so the phone can reach it. |
-| `apps/mobile` | Screens, swipe gestures, local state | Expo SDK 58, expo-router, gesture-handler, reanimated. |
-| Scoring module | Port of jobagent `score-v3`: 0-10 bands, matched and missing skills, one-line reason | Models point, code reads. No invented facts. |
+| 1 | Start | Upload your resume |
+| 2 | Deck | Swipe through up to 20 jobs |
+| 3 | Job detail | See why it scored what it did, then apply |
+| 4 | Shortlist | See your interested and applied jobs |
+| 5 | Profile | See your cumulative strengths and gaps |
 
-## 5. Data contracts (draft)
+## 4. How a card works
 
-Job (from ingest, fields to be confirmed against the real MCP)
-`id, title, company, location, description, salaryText?, skills[], url, postedAt?, fetchedAt`
+Every card answers three questions at a glance:
+- **Do I fit?** A score out of 10 and a short word, not just a colour.
+- **Why?** One line from the resume and the job description.
+- **Is the posting honest?** A small flag if the salary is missing or the stack is vague.
 
-ScoredJob (API output)
-`jobId, score 0-10, reason, matched[], missing[], honesty{salaryStated, stackSpecific, notes[]}`
+## 5. Look and feel (no wireframes yet)
 
-Swipe (local)
-`jobId, direction right|left, reasonChip? salary|stack|location|other, at`
+- One-thumb use. Big Skip and Interested buttons sit under the card for people who don't want to swipe.
+- Left swipe offers one optional tap for why (salary, stack, location, other). It's never required.
+- Undo the last swipe.
+- A finished deck is a good ending: "That's today's 20", with links to your shortlist and profile.
+- Every screen handles loading, empty, error and success.
+- Light and dark mode. Calm colours, large type, generous spacing.
 
-Profile (derived locally)
-`strengths[]{skill, count}`, `gaps[]{skill, count}` over right swipes; left-swipe reason counts.
+## 6. How it's built
 
-## 6. Screens (5)
+```
+hirist MCP --(run once)--> jobs file
+                              |
+iPhone app <----> small server ---- reads the jobs file
+                       |
+                       +---- AI model (reads resume, scores jobs)
+```
 
-1. Start: upload resume, build the deck.
-2. Deck: swipe cards with a counter ("7 / 20").
-3. Job detail: why it scored what it did, what matches, what is missing.
-4. Shortlist: right swipes, link out to the hirist job.
-5. Profile: resume, cumulative strengths and gaps, left-swipe reasons.
+- **App:** Expo SDK 58 and expo-router, with swipe gestures. The job page opens through the built-in in-app browser.
+- **Server:** a small Hono server that holds the secret keys, because keys can't live inside an iPhone app.
+- **Jobs:** the hirist MCP is read-only and may be slow, so a script copies the jobs into a file once. The app reads from that file during the demo.
+- **Scoring:** the same method as jobagent's `score-v3`. It reads the resume and each job, then returns a 0 to 10 score with matched and missing skills. The AI never makes up facts.
+- **Your data:** the resume, swipes and profile stay on the phone. There is no login and no database.
 
-## 7. UI/UX principles (no wireframes yet)
+## 7. Apply: what the app does and doesn't do
 
-- One thumb. The deck is the home screen; swipe left/right plus two large buttons as a fallback (44 px minimum targets).
-- Each card answers three questions at a glance: how well do I fit, why, and is this posting honest. Score is a number and a word, not a bare colour.
-- Left swipe asks one optional tap for a reason (salary / stack / location / other). Never required.
-- A finished deck is a feature: end screen says "That is today's 20", links to the shortlist and profile.
-- Profile updates visibly on each right swipe so the cumulative idea is obvious in a demo.
-- States on every screen: loading (scoring takes seconds, show progress), empty, error with retry, success.
-- Light and dark mode. Calm palette, large type, generous spacing; no purple-gradient defaults.
-- Undo last swipe.
+- **Does:** open the real hirist job page so you apply there, and ask you afterwards.
+- **Doesn't:** submit anything for you or claim an application went through. The MCP is read-only.
+- **Applied means:** you said so. Applied jobs feed your profile.
 
-## 8. Approaches considered
+## 8. What counts as success
 
-1. Expo app + small Hono API + ingested file (recommended). Safe keys, fast demo, iOS native feel.
-2. Expo app calling the LLM directly. Fastest, but leaks keys into the binary. Rejected.
-3. Web app only. Easiest, but the chosen target is iOS.
+- The deck is full of jobs that really fit, not keyword matches.
+- The apply flow works end to end on a real phone.
+- The profile clearly shows strengths and gaps.
+- The demo never depends on a slow service.
 
-## 9. Risks and mitigations
+## 9. Not included
 
-| Risk | Mitigation |
+Login, notifications, payments, Android, web, voice, and a job refresh schedule.
+
+## 10. Risks
+
+| Risk | What we do |
 |---|---|
-| MCP fields thinner than assumed | Run ingest first; adjust scoring inputs before building UI |
-| Scoring latency | One batched call for the whole deck, cached by resume + job hash |
-| Resume parsing on odd PDFs | Test with real resumes early; fall back to pasting text |
-| Phone cannot reach the API | Deploy to Vercel early, or tunnel; test on the phone before UI polish |
-| Expo SDK or Expo Go mismatch | Project is on SDK 58, same as the user's other apps |
+| The MCP data is thinner than expected | Run the ingest script first and adjust scoring before building screens |
+| Scoring is slow | Score the whole deck in one call and cache it |
+| A resume fails to read | Test real resumes early, and let the user paste text as a fallback |
+| The phone can't reach the server | Deploy early and test on the phone before polishing |
+| A job has no apply link | Show the job as view-only and flag it |
 
-## 10. Build order once approved
+## 11. Build order
 
-1. Ingest script and a look at the real data.
-2. API: resume parse + batched scoring, tested from curl.
-3. Mobile: start screen to deck, then detail, shortlist, profile.
-4. Honesty flags, left-swipe chips, undo.
-5. Deploy, test on the phone, rehearse, submit by 17:45.
+1. Ingest script, then look at the real data.
+2. Server: read resume, score the deck.
+3. App: Start, Deck, then Job detail, Shortlist and Profile.
+4. Apply flow with the "Did you apply?" check.
+5. Honesty flags, left-swipe reasons and undo.
+6. Deploy, test on the phone, rehearse, submit by 17:45.
 
-## 11. Open decisions (need the owner)
+## 12. Decisions for you
 
-1. LLM provider for scoring: Gemini (jobagent's key, known behaviour) or Divyam (hackathon credits, OpenAI/Anthropic-compatible). Recommendation: write a thin provider interface, develop on Gemini, switch to Divyam only if its API works in 10 minutes.
-2. Deck size: 15 or 20, and whether it refreshes daily or is one-off. Not decided here.
-3. Backend host: Vercel (known to the owner) or a laptop tunnel for the demo.
-4. Product name.
+1. **AI provider:** Gemini (jobagent's key, known behaviour) or Divyam (hackathon credits). I'd start on Gemini and switch only if Divyam works within 10 minutes.
+2. **Deck size and refresh:** 15 or 20, and whether it renews daily or is one-off.
+3. **Where the server runs:** Vercel, or a laptop tunnel for the demo.
+4. **Profile source:** count only jobs marked applied (my recommendation, it matches what you described), or count right swipes too.
+5. **Name:** `swipehire` is a placeholder.
