@@ -50,8 +50,14 @@ export default function JobDetail() {
         <T size={13} color="mute" style={{ lineHeight: 20 }}>{desc}</T>
       </ScrollView>
       <View style={{ flexDirection: 'row', gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: t.line, backgroundColor: t.card }}>
-        {!swiped && <Button label="Skip" kind="ghost" style={{ flex: 1 }} onPress={() => { swipe(job.id, 'left'); goBack(); }} />}
-        <Button label={applied ? 'Applied' : closed ? 'Apply unavailable' : job.url ? 'Apply on hirist' : 'Mark as applied'} disabled={closed || !!applied} style={{ flex: 2.2 }} onPress={() => openApply(job)} />
+        {swiped?.dir === 'right' || applied ? (
+          <Button label={applied ? 'Applied' : closed ? 'Apply unavailable' : job.url ? 'Apply on hirist' : 'Mark as applied'} disabled={closed || !!applied} style={{ flex: 1 }} onPress={() => openApply(job)} />
+        ) : (
+          <>
+            <Button label={swiped ? 'Skipped' : 'Skip'} kind="outline" disabled={!!swiped} style={{ flex: 1 }} onPress={() => { swipe(job.id, 'left'); goBack(); }} />
+            <Button label={swiped ? 'Save instead' : 'Save to shortlist'} style={{ flex: 1.4 }} onPress={() => { swipe(job.id, 'right'); goBack(); }} />
+          </>
+        )}
       </View>
     </SafeAreaView>
   );

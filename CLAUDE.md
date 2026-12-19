@@ -51,3 +51,5 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Voice call moved in-app (owner: no external website). Root cause of the failed calls: custom-llm URL included /chat/completions twice. Tested by text over the agent WebSocket: HR (company, fitting roles, unknown facts, honesty) and hiring manager (mock interview + feedback) both pass.
 - 2026-12-19 Strengths and gaps (owner: like jobagent, all shortlisted jobs): Profile counts every shortlisted job (right swipe or applied), shares as 'N of M jobs'. Variant names are merged into themes by one Divyam call (`POST /themes`, `apps/api/src/themes.ts`): the model returns index numbers only, code keeps the postings' words; cached; falls back to raw names. Gap detail lists the jobs and the wordings merged.
 - 2026-12-19 Pushed screens use an opaque header (iOS 26 headers are translucent and drew over Settings content).
+
+- 2026-12-19 Job detail from the deck shows Skip / Save to shortlist (owner: Apply there was confusing). Apply / Mark as applied only appears once the job is shortlisted.
