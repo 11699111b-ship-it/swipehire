@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwipeHire wireframes</title>
+<style>
+:root{--ink:#1c1c1e;--mute:#6b6b70;--line:#c9c9ce;--fill:#ececef;--fill2:#dcdce1;--bg:#f6f6f8;--accent:#2f6df6;--ok:#2e8b57;--warn:#c47a00;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif}
+header{padding:36px 40px 12px;max-width:1200px;margin:auto}
+h1{margin:0 0 6px;font-size:30px}
+header p{margin:4px 0;color:var(--mute);max-width:760px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+section{max-width:1200px;margin:34px auto;padding:0 40px}
+section>h2{font-size:21px;margin:0 0 4px;padding-top:22px;border-top:2px solid var(--ink)}
+section>.sub{color:var(--mute);margin:0 0 18px;max-width:780px}
+.row{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.item{width:300px}
+.item h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+ol.notes{margin:14px 0 0;padding-left:20px;font-size:13px;color:#3a3a3f}
+ol.notes li{margin-bottom:5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+.flow span.b{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px}
+.flow span.a{color:var(--mute)}
+.flow span.alt{background:var(--fill);border:1.5px dashed var(--mute)}
+
+/* phone */
+.phone{width:300px;height:620px;border:2px solid var(--ink);border-radius:34px;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:11px;font-weight:600}
+.body{flex:1;padding:8px 16px;overflow:hidden;display:flex;flex-direction:column;gap:10px;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.nav small{font-weight:500;color:var(--mute);font-size:12px}
+.tabs{display:flex;border-top:1px solid var(--line);padding:8px 0 14px;font-size:11px;text-align:center}
+.tabs span{flex:1;color:var(--mute)}
+.tabs span:before{content:"";display:block;width:18px;height:18px;border:1.5px solid var(--line);border-radius:5px;margin:0 auto 3px}
+.tabs span.on{color:var(--ink);font-weight:700}
+.tabs span.on:before{border-color:var(--ink);background:var(--fill2)}
+
+/* parts */
+.bar{height:9px;background:var(--fill2);border-radius:5px}
+.bar.s{width:40%}.bar.m{width:65%}.bar.l{width:90%}
+.card{border:1.5px solid var(--ink);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.card.back{position:absolute;left:24px;right:24px;top:20px;height:340px;border-color:var(--line);z-index:0}
+.card.front{position:relative;z-index:1}
+.ring{width:54px;height:54px;border-radius:50%;border:5px solid var(--ok);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.ring.mid{border-color:var(--warn)}
+.ring small{font-size:10px;font-weight:600;color:var(--mute)}
+.top{display:flex;gap:12px;align-items:center}
+.t1{font-weight:700;font-size:16px;line-height:1.2}
+.t2{color:var(--mute);font-size:12px}
+.why{font-size:13px;background:var(--fill);border-radius:10px;padding:8px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;background:#fff}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.miss{border-color:var(--bad);color:var(--bad)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flag{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--warn);border:1px dashed var(--warn);border-radius:8px;padding:5px 8px}
+.flag.good{color:var(--ok);border-color:var(--ok)}
+.actions{display:flex;justify-content:center;gap:16px;margin-top:auto;align-items:center}
+.circle{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;text-align:center;line-height:1.1}
+.circle.sm{width:40px;height:40px;border-color:var(--mute);color:var(--mute);font-size:10px}
+.circle.go{background:var(--ink);color:#fff;width:96px;border-radius:30px}
+.btn{border:2px solid var(--ink);border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.off{border-color:var(--line);color:var(--line);background:#fafafa}
+.btn.ghost{border-color:var(--line);color:var(--mute);font-weight:600}
+.drop{border:2px dashed var(--mute);border-radius:16px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);text-align:center;font-size:13px}
+.drop b{color:var(--ink);font-size:15px}
+.hint{font-size:11px;color:var(--mute);text-align:center}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);border-radius:22px 22px 0 0;padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.sheet h4{margin:0;font-size:15px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:4}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;font-size:12px;font-weight:600}
+.seg span{flex:1;text-align:center;padding:7px}
+.seg span.on{background:var(--ink);color:#fff}
+.rowitem{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.rowitem .mini{width:36px;height:36px;border-radius:50%;border:3px solid var(--ok);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.rowitem .grow{flex:1}
+.st{font-size:10px;border-radius:6px;padding:2px 6px;border:1px solid var(--line);color:var(--mute)}
+.st.app{border-color:var(--ok);color:var(--ok)}
+.meter{display:flex;align-items:center;gap:8px;font-size:12px}
+.meter .lbl{width:84px}
+.meter .trk{flex:1;height:10px;background:var(--fill);border-radius:6px;overflow:hidden}
+.meter .fl{height:100%;background:var(--ok)}
+.meter.gap .fl{background:var(--bad)}
+.meter .n{width:20px;text-align:right;color:var(--mute)}
+.h{font-weight:700;font-size:13px;margin-top:2px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;flex:1}
+.big{width:84px;height:84px;border-radius:50%;border:2px dashed var(--mute);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px}
+.browser{background:var(--fill);flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.url{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:11px;color:var(--mute);text-align:center}
+.prog{display:flex;flex-direction:column;gap:8px;width:100%}
+.prog div{display:flex;gap:8px;align-items:center;font-size:12px}
+.prog i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mute);flex:none}
+.prog i.d{background:var(--ok);border-color:var(--ok)}
+.prog i.w{border-color:var(--accent);border-top-color:transparent}
+.swipe{position:absolute;top:150px;font-size:11px;font-weight:700;border:2px solid;border-radius:8px;padding:4px 8px;z-index:3;transform:rotate(-10deg)}
+.swipe.l{left:14px;color:var(--bad)}
+.swipe.r{right:14px;top:60px;color:var(--ok);transform:rotate(10deg)}
+.callout{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;max-width:780px;font-size:14px}
+table{border-collapse:collapse;background:#fff;font-size:13px;width:100%;max-width:1100px}
+td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+
+.v11{background:#6b3fd4;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;letter-spacing:.04em;vertical-align:1px}
+.band{background:#efe9ff;border:1.5px dashed #6b3fd4;border-radius:12px;padding:12px 16px;max-width:900px;font-size:14px;margin-bottom:18px}
+.bub{border-radius:14px;padding:9px 11px;font-size:13px;max-width:88%}
+.bub.ai{background:var(--fill);align-self:flex-start}
+.bub.me{background:var(--ink);color:#fff;align-self:flex-end}
+.input{border:1.5px solid var(--ink);border-radius:12px;padding:10px;font-size:12px;color:var(--mute);min-height:64px}
+.toast{position:absolute;left:12px;right:12px;bottom:92px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.banner{border-radius:10px;padding:8px 10px;font-size:12px;border:1.5px solid var(--warn);color:var(--warn);background:#fff8ec}
+.banner.red{border-color:var(--bad);color:var(--bad);background:#fff3f1}
+.coach{position:absolute;z-index:6;background:#fff;border:2px solid var(--accent);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--accent);font-weight:600}
+.field{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
+.field small{display:block;color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.toggle{display:inline-block;width:34px;height:20px;border-radius:12px;background:var(--ok);position:relative}
+.toggle:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sev{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;border:1px solid}
+.sev.c{color:var(--bad);border-color:var(--bad)}.sev.h{color:var(--warn);border-color:var(--warn)}.sev.m{color:var(--mute);border-color:var(--line)}
+.st:empty{display:none}
+.swipe.r{top:218px !important}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SwipeHire: wireframes <small style='font-size:15px;color:#6b6b70'>version 2</small></h1>
+  <p>Low-fidelity layouts for every screen and state in the plan. Grey boxes are content, not final design. All job names and numbers are sample text, not real hirist data.</p>
+  <p>Version 2 adds a gap review, 15 user flows, the screens those flows were missing, and the AI interviewer as <span class='v11'>v1.1</span> (after the first version ships). Nothing is built until you approve these.</p>
+  <div class="legend">
+    <span><i style="background:#fff;border-color:#1c1c1e"></i>Main action</span>
+    <span><i style="background:var(--fill2)"></i>Placeholder content</span>
+    <span><i style="border:1.5px dashed #c47a00"></i>Honesty flag</span>
+    <span><i style="background:#2e8b57"></i>Fit / matched</span>
+    <span><i style="background:#c0392b"></i>Gap / missing</span><span><i style="background:#6b3fd4"></i>Version 1.1 (later)</span><span><b>NEW</b> = added in version 2</span>
+  </div>
+</header>
+
+<section>
+  <h2>0. The whole journey</h2>
+  <p class="sub">Six screens (Start, Deck, Job detail, Shortlist, Profile, Settings) plus pop-ups. The deck is the home screen. Three tabs: Deck, Shortlist, Profile. Settings opens from the gear on Profile. <span class='v11'>v1.1</span> adds one more: the AI interviewer.</p>
+  <div class="flow">
+    <span class="b">1 Start</span><span class="a">→</span>
+    <span class="b alt">Check what we read</span><span class="a">→</span>
+    <span class="b alt">Preferences</span><span class="a">→</span>
+    <span class="b alt">Building deck</span><span class="a">→</span>
+    <span class="b">2 Deck</span><span class="a">→</span>
+    <span class="b">3 Job detail</span><span class="a">→</span>
+    <span class="b alt">In-app hirist page</span><span class="a">→</span>
+    <span class="b alt">Did you apply?</span><span class="a">→</span>
+    <span class="b">4 Shortlist</span><span class="a">→</span>
+    <span class="b">5 Profile</span><span class="a">→</span><span class="b alt" style="border-color:#6b3fd4;color:#6b3fd4">v1.1 Practice interview</span>
+  </div>
+  <div class="flow">
+    <span class="b">2 Deck</span><span class="a">left swipe →</span>
+    <span class="b alt">Why not? (optional)</span><span class="a">→ next card</span>
+    <span class="a" style="margin-left:18px">end of deck →</span>
+    <span class="b alt">That's today's deck</span>
+  </div>
+</section>
+
+<section><h2>Gaps found in version 1 and what changed</h2><p class="sub">I reviewed the first wireframes as an architect and as a designer. These are the holes, ranked.</p><table><tr><th>Severity</th><th>Gap found</th><th>Why it matters</th><th>What changed</th></tr><tr><td><span class="sev c">Critical</span></td><td><b>Privacy copy was untrue</b></td><td>Start said "Your resume stays on this phone". Scoring needs the resume text sent to our server and an AI model.</td><td>Reworded: says it is sent securely to read and score, not stored on our server. Plan section 6 corrected too.</td></tr><tr><td><span class="sev h">High</span></td><td><b>No preferences</b></td><td>Deck was ranked from the resume alone, so a Pune-only candidate could get Chennai jobs.</td><td>New Preferences step (1d): roles, locations, work mode, pay floor. All optional, all the user's own values.</td></tr><tr><td><span class="sev h">High</span></td><td><b>No way to fix a wrong resume read</b></td><td>"Looks wrong?" was a dead link.</td><td>New screen 1c: edit the role, years and skills we read.</td></tr><tr><td><span class="sev h">High</span></td><td><b>Right swipe had no feedback</b></td><td>Nothing said where the job went, or how to apply right away.</td><td>New toast 2g: "Added to shortlist. Apply now / Undo".</td></tr><tr><td><span class="sev h">High</span></td><td><b>Apply dead ends</b></td><td>Login wall on hirist, closed job, no link, leaving without answering.</td><td>New 3d login wall, 3e job closed or view-only, 4d pending banner that asks again.</td></tr><tr><td><span class="sev h">High</span></td><td><b>Low-fit or tiny deck</b></td><td>If the best jobs score 3 or 4, or fewer than a full deck exists, the app would pretend all is well.</td><td>New 2h honest low-fit deck with suggestions (widen preferences).</td></tr><tr><td><span class="sev h">High</span></td><td><b>No offline or slow state</b></td><td>Cached deck, saved swipes, banner.</td><td>New 2i offline banner.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>No first-run guidance on swipe</b></td><td>New users may not know cards can be dragged.</td><td>New coach mark 2f, shown once.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>Profile with one job</b></td><td>Bars from one applied job mislead.</td><td>New 5d: says "Based on 1 job, add more for a clearer picture".</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>Gaps with no next step</b></td><td>Profile showed gaps but not what they blocked.</td><td>New 5c: tap a gap to see the jobs it affected.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>No Settings</b></td><td>No place to replace the resume, edit preferences, or clear data.</td><td>New screen 6 with replace-resume and clear-data confirmations.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>Mistakes could not be undone</b></td><td>Marked applied by mistake.</td><td>New 4e: change a status back. Undo swipe already existed.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>"Share" button on job detail</b></td><td>It had no defined purpose.</td><td>Removed.</td></tr><tr><td><span class="sev m">Medium</span></td><td><b>Accessibility not stated</b></td><td>Gesture-only controls, colour-only meaning.</td><td>Buttons mirror every swipe, score is number plus word, labels are text. Build rule: VoiceOver labels, dynamic type, reduced motion.</td></tr></table></section><section><h2>15 user flows, plus one for version 1.1</h2><p class="sub">Each flow lists the screens it touches, so every screen below earns its place.</p><table><tr><th>#</th><th>Flow</th><th>What happens</th><th>Screens</th></tr><tr><td>F1</td><td><b>First run, happy path</b></td><td>Open app, upload resume, check what we read, set preferences, wait while the deck builds, land on the deck.</td><td>1a 1b 1c 1d 1e 2a</td></tr><tr><td>F2</td><td><b>Resume cannot be read</b></td><td>Scanned or odd PDF fails, so the app says so plainly and offers pasted text.</td><td>1f 1a</td></tr><tr><td>F3</td><td><b>Resume read wrongly</b></td><td>Tap "Looks wrong?", edit role, years or skills, then continue.</td><td>1c</td></tr><tr><td>F4</td><td><b>Set what you want</b></td><td>Choose roles, locations, work mode and a pay floor. Skip any of them.</td><td>1d</td></tr><tr><td>F5</td><td><b>Swipe session</b></td><td>Coach mark once, swipe through the deck, skip with an optional reason, undo a slip.</td><td>2f 2a 2b 2c</td></tr><tr><td>F6</td><td><b>Swipe right, apply now</b></td><td>Swipe right, toast appears, tap Apply now, hirist page opens.</td><td>2g 3b</td></tr><tr><td>F7</td><td><b>Careful check, then apply</b></td><td>Tap a card, read the reasoning, apply, hit the hirist login wall, sign in, return, answer "Yes, I applied".</td><td>3a 3b 3d 3c</td></tr><tr><td>F8</td><td><b>Left without answering</b></td><td>Close the hirist page without answering. Shortlist shows a pending banner asking again.</td><td>3c 4d</td></tr><tr><td>F9</td><td><b>Job closed or no link</b></td><td>Detail says the job is closed or has no link. Remove it or keep as view-only.</td><td>3e</td></tr><tr><td>F10</td><td><b>Few or low-fit jobs</b></td><td>Deck says honestly there are not many fits and suggests widening preferences.</td><td>2h 1d</td></tr><tr><td>F11</td><td><b>Finish the deck</b></td><td>End screen with counts, then shortlist or profile. What comes next is an open decision.</td><td>2d 4a</td></tr><tr><td>F12</td><td><b>Learn from your profile</b></td><td>After applying, open Profile, tap a gap, see which jobs it blocked. With one job, the caveat shows.</td><td>5a 5c 5d</td></tr><tr><td>F13</td><td><b>Replace the resume</b></td><td>Settings, choose a new resume, confirm, deck re-scores, swipes and applied jobs are kept.</td><td>6a 6b 1c</td></tr><tr><td>F14</td><td><b>No connection</b></td><td>Cached deck still opens, banner appears, swipes are saved and sent later.</td><td>2i 2e</td></tr><tr><td>F15</td><td><b>Fix a mistake</b></td><td>Undo a swipe, change a job marked applied by mistake, or clear all data.</td><td>2a 4e 6c</td></tr><tr><td>F16</td><td><b>Practice interview</b> <span class="v11">v1.1</span></td><td>From a job or a gap, start a short AI interview, answer, read the debrief, see readiness on Profile.</td><td>7a 7b 7c 7d 7e</td></tr></table></section>
+<section><h2>1. Start</h2><p class="sub">First launch only. Get the resume in, check it was read right, say what you want, build the deck.</p><div class="row"><div class="item"><h3>1a. Start, empty</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div style="margin-top:34px"><div class="t1" style="font-size:24px">Find jobs that<br>actually fit you</div><div class="t2" style="margin-top:6px">Upload your resume. Get a deck of real jobs, scored for you.</div></div><div class="drop" style="margin-top:12px"><b>Upload your resume</b>PDF or Word<br>from Files</div><div class="hint">or <u>paste your resume text</u></div><div class="btn off" style="margin-top:auto">Continue</div><div class="hint">Sent securely to read your resume and score jobs.<br>Not stored on our server.</div></div></div><ol class="notes"><li>One dominant action. Continue stays disabled until a resume is added.</li><li><b>NEW:</b> privacy line corrected: the resume is sent to be read and scored, and we say it is not stored.</li><li>"Paste text" is the fallback when a file will not read.</li></ol></div><div class="item"><h3>1b. Resume added</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div style="margin-top:34px"><div class="t1" style="font-size:24px">Find jobs that<br>actually fit you</div></div><div class="rowitem" style="margin-top:12px"><div class="mini" style="border-color:var(--line)">PDF</div><div class="grow"><div class="t1" style="font-size:14px">my-resume.pdf</div><div class="t2">2 pages, read OK</div></div><span class="t2"><u>Change</u></span></div><div class="btn fill" style="margin-top:auto">Continue</div></div></div><ol class="notes"><li>File shown with a Change link.</li><li>Continue goes to a check of what we read.</li></ol></div><div class="item"><h3>1c. Check what we read <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Is this you?</span><small></small></div><div class="field"><small>Current role</small>Backend engineer</div><div class="field"><small>Experience</small>4 years</div><div class="field"><small>Skills we found</small><div class="chips" style="margin-top:4px"><span class="chip on">Java</span><span class="chip on">Kafka</span><span class="chip on">AWS</span><span class="chip on">SQL</span><span class="chip">+ add</span></div></div><div class="hint">Everything here was read from your resume. Tap a skill to remove it.</div><div class="btn fill" style="margin-top:auto">Looks right</div></div></div><ol class="notes"><li>Fixes the dead "Looks wrong?" link from version 1.</li><li>Fields are editable. Skills are only removed or added by you, never invented.</li><li>A bad read caught here saves a deck of bad scores.</li></ol></div></div><div class="row" style="margin-top:34px"><div class="item"><h3>1d. Preferences <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>What are you after?</span><small>Step 2 of 2</small></div><div class="field"><small>Roles</small><div class="chips" style="margin-top:4px"><span class="chip on">Backend</span><span class="chip on">Platform</span><span class="chip">+ add</span></div></div><div class="field"><small>Locations</small><div class="chips" style="margin-top:4px"><span class="chip on">Bengaluru</span><span class="chip on">Remote</span><span class="chip">+ add</span></div></div><div class="field"><small>Work mode</small><div class="chips" style="margin-top:4px"><span class="chip">On-site</span><span class="chip on">Hybrid</span><span class="chip on">Remote</span></div></div><div class="field"><small>Lowest pay you would consider (optional)</small>Not set</div><div class="btn fill" style="margin-top:auto">Build my deck</div><div class="hint"><u>Skip, show me everything</u></div></div></div><ol class="notes"><li>Every field is optional and is the user's own choice. No defaults baked in.</li><li>Keeps deck ranking honest: a Pune-only candidate is not shown Chennai.</li><li>Editable later in Settings.</li></ol></div><div class="item"><h3>1e. Building the deck</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="center"><div class="big">loading</div><div class="t1">Building your deck</div><div class="prog"><div><i class="d"></i>Reading your resume</div><div><i class="d"></i>Finding jobs</div><div><i class="w"></i>Scoring the best for you</div><div><i></i>Checking each posting for honesty</div></div></div></div></div><ol class="notes"><li>Show steps, never a blank screen.</li><li>If it takes more than about 20 seconds: "Still working" with a Cancel option.</li></ol></div><div class="item"><h3>1f. Resume could not be read <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="center"><div class="big">!</div><div class="t1">We couldn't read that file</div><div class="t2">It may be a scanned image. Paste the text of your resume instead, or try another file.</div><div class="btn fill" style="width:100%">Paste resume text</div><div class="btn ghost" style="width:100%">Choose another file</div></div></div></div><ol class="notes"><li>Plain reason, two exits.</li><li>Covers scanned PDFs and unsupported files.</li></ol></div></div></section>
+
+<section>
+  <h2>2. Deck (home screen)</h2>
+  <p class="sub">The core of the app. Cards come best fit first. Each card answers: do I fit, why, and is this posting honest.</p>
+  <div class="row">
+    <div class="item">
+      <h3>2a. Deck, a card</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Today's deck</span><small>7 / 20</small></div>
+          <div style="position:relative;flex:1">
+            <div class="card back"></div>
+            <div class="card front" style="margin-top:8px">
+              <div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co · Bengaluru · Hybrid</div></div></div>
+              <div class="chips"><span class="chip ok">Strong fit</span><span class="chip">₹ 28–35 LPA</span></div>
+              <div class="why">You have Kafka and AWS in production. Missing: Kubernetes.</div>
+              <div class="chips"><span class="chip ok">Java</span><span class="chip ok">Kafka</span><span class="chip ok">AWS</span><span class="chip miss">Kubernetes</span></div>
+              <div class="flag good">Salary stated · stack specific</div>
+              <div class="hint">Tap card for details</div>
+            </div>
+          </div>
+          <div class="actions"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div>
+        </div>
+        <div class="tabs"><span class="on">Deck</span><span>Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>Counter shows how many are left: the deck has an end.</li><li>Score ring plus a word ("Strong fit"). Never colour alone.</li><li>One line of reason, then matched (green) and missing (red) skills.</li><li>Honesty flag is always present, good or bad.</li><li>Two big buttons for people who do not swipe. Undo is smaller.</li></ol>
+    </div>
+    <div class="item">
+      <h3>2b. Dragging right</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Today's deck</span><small>8 / 20</small></div>
+          <div style="position:relative;flex:1">
+            <div class="swipe r">INTERESTED</div>
+            <div class="card front" style="margin-top:8px;margin-left:46px;margin-right:-46px;transform:rotate(7deg)">
+              <div class="top"><div class="ring mid">6<small>/10</small></div><div><div class="t1">Data Platform Engineer</div><div class="t2">Sample Labs · Remote</div></div></div>
+              <div class="chips"><span class="chip">Partly fits</span><span class="chip">Salary not stated</span></div>
+              <div class="why">Spark and SQL match. Airflow and dbt are missing.</div>
+              <div class="flag">Salary not stated</div>
+            </div>
+          </div>
+          <div class="actions"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div>
+        </div>
+        <div class="tabs"><span class="on">Deck</span><span>Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>A green INTERESTED stamp fades in as you drag. Past a threshold the card flies off.</li><li>The next card moves up behind it.</li><li>Light haptic on release.</li></ol>
+    </div>
+    <div class="item">
+      <h3>2c. Left swipe: why? (optional)</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Today's deck</span><small>9 / 20</small></div>
+          <div class="card" style="margin-top:8px;opacity:.5;height:300px"><div class="bar l"></div><div class="bar m"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet">
+          <h4>Skipped. What put you off?</h4>
+          <div class="chips"><span class="chip on">Salary</span><span class="chip">Stack</span><span class="chip">Location</span><span class="chip">Company</span><span class="chip">Other</span></div>
+          <div class="btn ghost">No reason, next job</div>
+        </div>
+      </div>
+      <ol class="notes"><li>Appears briefly after each left swipe. It never blocks: ignore it and the next card is ready.</li><li>Your answers show on the Profile and help rank the later cards.</li></ol>
+    </div>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <div class="item">
+      <h3>2d. End of deck</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="center">
+            <div class="big">done</div>
+            <div class="t1" style="font-size:20px">That's today's 20</div>
+            <div class="t2">12 interested · 8 skipped<br>Most common skip reason: Salary</div>
+            <div class="btn fill" style="width:100%;margin-top:8px">Open my shortlist</div>
+            <div class="btn ghost" style="width:100%">See my profile</div>
+          </div>
+        </div>
+        <div class="tabs"><span class="on">Deck</span><span>Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>A finished deck is a good ending, not a dead end.</li><li>Pushes the next step: shortlist, then apply.</li></ol>
+    </div>
+    <div class="item">
+      <h3>2e. Deck, error</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="center">
+            <div class="big">!</div>
+            <div class="t1">Couldn't load jobs</div>
+            <div class="t2">Check your connection and try again. Your resume is safe.</div>
+            <div class="btn fill" style="width:100%">Try again</div>
+          </div>
+        </div>
+        <div class="tabs"><span class="on">Deck</span><span>Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>Plain words, one action.</li><li>Cached decks still open offline.</li></ol>
+    </div>
+  </div>
+<div class="row" style="margin-top:34px"><div class="item"><h3>2f. First-run coach mark <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Today's deck</span><small>1 / 20</small></div><div style="position:relative;flex:1"><div class="coach" style="top:6px;left:10px;right:10px;text-align:center">Drag right if interested, left to skip.<br>Or use the buttons below.</div><div class="card front" style="margin-top:62px"><div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co</div></div></div><div class="why">Sample reason line.</div></div></div><div class="actions"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div></div><div class="tabs"><span class="on">Deck</span><span class="">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Shown once, dismissed by the first swipe or a tap.</li><li>Reminds people the buttons work too.</li></ol></div><div class="item"><h3>2g. After a right swipe <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Today's deck</span><small>8 / 20</small></div><div style="position:relative;flex:1"><div class="card front" style="margin-top:8px"><div class="top"><div class="ring mid">6<small>/10</small></div><div><div class="t1">Platform Engineer</div><div class="t2">Example Inc · Pune</div></div></div><div class="why">Sample reason line.</div></div></div><div class="actions"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div><div class="toast"><span>Added to shortlist</span><span><u>Undo</u> &nbsp; <b>Apply now</b></span></div></div><div class="tabs"><span class="on">Deck</span><span class="">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Confirms where the job went.</li><li>Apply now jumps straight to the hirist page for people who are ready.</li><li>Auto-hides after a few seconds.</li></ol></div><div class="item"><h3>2h. Not many good fits <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Today's deck</span><small>1 / 9</small></div><div class="banner">Honest heads-up: only 2 of 9 jobs score 6 or more. Most are a stretch.</div><div class="card front"><div class="top"><div class="ring mid" style="border-color:var(--bad)">4<small>/10</small></div><div><div class="t1">ML Engineer</div><div class="t2">Sample AI · Hyderabad</div></div></div><div class="chips"><span class="chip miss">Big gap</span></div><div class="why">Python matches. PyTorch and MLOps are missing.</div></div><div class="btn ghost">Widen my preferences</div><div class="actions" style="margin-top:0"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div></div><div class="tabs"><span class="on">Deck</span><span class="">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Never pretend a thin deck is a good one.</li><li>Fewer than a full deck is fine: the count shows 9, not 20.</li><li>Offers a way out: change preferences.</li></ol></div><div class="item"><h3>2i. Offline <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="banner red">No connection. Showing your saved deck. Swipes will sync when you are back.</div><div class="nav"><span>Today's deck</span><small>7 / 20</small></div><div class="card front"><div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co · Bengaluru</div></div></div><div class="why">Sample reason line.</div></div><div class="actions"><div class="circle sm">Undo</div><div class="circle">Skip</div><div class="circle go">Interested</div></div></div><div class="tabs"><span class="on">Deck</span><span class="">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Cached deck and swipes work offline.</li><li>Apply needs a connection, so it says so.</li></ol></div></div></section>
+
+<section>
+  <h2>3. Job detail and applying</h2>
+  <p class="sub">Tap a card to see the full reasoning. Apply opens the real hirist job page inside the app. The app never submits anything itself.</p>
+  <div class="row">
+    <div class="item">
+      <h3>3a. Job detail</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body" style="gap:8px">
+          <div class="nav"><span>‹ Back</span><small></small></div>
+          <div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co · Bengaluru</div></div></div>
+          <div class="why">Why 8: you have Kafka and AWS in production, and 4 yrs of Java. Kubernetes is the one must-have you don't show.</div>
+          <div class="h">You match</div>
+          <div class="chips"><span class="chip ok">Java</span><span class="chip ok">Kafka</span><span class="chip ok">AWS</span><span class="chip ok">Microservices</span></div>
+          <div class="h">Missing</div>
+          <div class="chips"><span class="chip miss">Kubernetes</span></div>
+          <div class="h">Honesty check</div>
+          <div class="flag good">Salary stated: 28–35 LPA</div>
+          <div class="flag">Role scope vague: "own the platform"</div>
+          <div class="h">From the posting</div>
+          <div class="bar l"></div><div class="bar m"></div>
+        </div>
+        <div style="padding:8px 16px 18px;display:flex;gap:8px;border-top:1px solid var(--line)"><div class="btn ghost" style="flex:1">Skip</div><div class="btn fill" style="flex:2.2">Apply on hirist</div></div>
+      </div>
+      <ol class="notes"><li>The reason is specific, cites the resume and the posting.</li><li>Matched and missing are separate so gaps are clear.</li><li>Honesty check lists every flag with its reason.</li><li>Apply is the one filled button.</li></ol>
+    </div>
+    <div class="item">
+      <h3>3b. hirist page, in the app</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body" style="gap:8px">
+          <div class="nav"><span>Done</span><small>hirist.tech</small></div>
+          <div class="url">hirist.tech/j/sample-job</div>
+          <div class="browser">
+            <div class="t1">Senior Backend Engineer</div>
+            <div class="bar m"></div><div class="bar l"></div><div class="bar s"></div>
+            <div class="btn" style="margin-top:auto">Apply (hirist's own button)</div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes"><li>This is the real hirist page in the system in-app browser. You apply there with your hirist login.</li><li>"Done" returns to SwipeHire.</li><li>If a job has no link, the button becomes "View only" and says why.</li></ol>
+    </div>
+    <div class="item">
+      <h3>3c. Did you apply?</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co</div></div></div>
+          <div class="bar l"></div><div class="bar m"></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet">
+          <h4>Did you apply to Sample Co?</h4>
+          <div class="t2">We can't see your hirist account, so tell us.</div>
+          <div class="btn fill">Yes, I applied</div>
+          <div class="btn">Not yet, keep on shortlist</div>
+          <div class="btn ghost">No, remove it</div>
+        </div>
+      </div>
+      <ol class="notes"><li>Appears when you return from the hirist page.</li><li>Only "Yes" marks the job applied and updates your profile.</li><li>Honest wording: we never claim to know.</li></ol>
+    </div>
+  </div>
+<div class="row" style="margin-top:34px"><div class="item"><h3>3d. hirist login wall <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Done</span><small>hirist.tech</small></div><div class="url">hirist.tech/login</div><div class="browser"><div class="t1">Sign in to hirist</div><div class="field">Email</div><div class="field">Password</div><div class="btn">Sign in</div><div class="hint">You sign in on hirist. SwipeHire never sees your password.</div></div></div></div><ol class="notes"><li>You may need to sign in to apply. That happens on hirist's own page.</li><li>After signing in, hirist continues to the job.</li></ol></div><div class="item"><h3>3e. Job closed or no link <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Back</span><small></small></div><div class="top"><div class="ring mid">7<small>/10</small></div><div><div class="t1">Platform Engineer</div><div class="t2">Example Inc · Pune</div></div></div><div class="banner red">This job is closed on hirist. You cannot apply.</div><div class="why">Why 7: sample reason line.</div><div class="bar l"></div><div class="bar m"></div></div><div style="padding:8px 16px 18px;display:flex;gap:8px;border-top:1px solid var(--line)"><div class="btn ghost" style="flex:1">Remove</div><div class="btn off" style="flex:2.2">Apply unavailable</div></div></div><ol class="notes"><li>Also used when a job has no link: "View only".</li><li>Never shows an Apply button that goes nowhere.</li></ol></div><div class="item"><h3>3f. Practice interview entry <span class='v11'>v1.1</span></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Back</span><small></small></div><div class="top"><div class="ring">8<small>/10</small></div><div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co</div></div></div><div class="why">Why 8: sample reason line.</div><div class="card" style="border-color:#6b3fd4"><div class="t1" style="font-size:14px">Practice this interview</div><div class="t2">5 questions from this posting and your resume, then a debrief.</div><div class="btn" style="border-color:#6b3fd4;color:#6b3fd4">Start practice</div></div></div><div style="padding:8px 16px 18px;display:flex;gap:8px;border-top:1px solid var(--line)"><div class="btn ghost" style="flex:1">Skip</div><div class="btn fill" style="flex:2.2">Apply on hirist</div></div></div><ol class="notes"><li>Version 1.1 only. Does not ship in the first build.</li><li>Apply stays the main action. Practice is optional.</li></ol></div></div></section>
+
+<section>
+  <h2>4. Shortlist</h2>
+  <p class="sub">Everything you swiped right on, with where it stands.</p>
+  <div class="row">
+    <div class="item">
+      <h3>4a. Shortlist</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Shortlist</span></div>
+          <div class="seg"><span class="on">Interested 9</span><span>Applied 3</span></div>
+          <div class="rowitem"><div class="mini">8</div><div class="grow"><div class="t1" style="font-size:13px">Senior Backend Engineer</div><div class="t2">Sample Co · Bengaluru</div></div><span class="st">Apply</span></div>
+          <div class="rowitem"><div class="mini" style="border-color:var(--warn)">6</div><div class="grow"><div class="t1" style="font-size:13px">Data Platform Engineer</div><div class="t2">Sample Labs · Remote</div></div><span class="st">Apply</span></div>
+          <div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Platform Engineer</div><div class="t2">Example Inc · Pune</div></div><span class="st">Apply</span></div>
+          <div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Backend Developer</div><div class="t2">Sample Systems · Chennai</div></div><span class="st">Apply</span></div>
+        </div>
+        <div class="tabs"><span>Deck</span><span class="on">Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>Two lists: Interested and Applied.</li><li>Sorted by score. Tap a row for the job detail.</li><li>Swipe a row to remove it.</li></ol>
+    </div>
+    <div class="item">
+      <h3>4b. Applied list</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Shortlist</span></div>
+          <div class="seg"><span>Interested 9</span><span class="on">Applied 3</span></div>
+          <div class="rowitem"><div class="mini">8</div><div class="grow"><div class="t1" style="font-size:13px">Senior Backend Engineer</div><div class="t2">Applied 19 Dec</div></div><span class="st app">Applied</span></div>
+          <div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Platform Engineer</div><div class="t2">Applied 19 Dec</div></div><span class="st app">Applied</span></div>
+          <div class="rowitem"><div class="mini" style="border-color:var(--warn)">6</div><div class="grow"><div class="t1" style="font-size:13px">Data Platform Engineer</div><div class="t2">Applied 19 Dec</div></div><span class="st app">Applied</span></div>
+          <div class="hint" style="margin-top:6px">These feed your profile.</div>
+        </div>
+        <div class="tabs"><span>Deck</span><span class="on">Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>"Applied" means you said so.</li><li>Dates come from your own confirmation.</li></ol>
+    </div>
+    <div class="item">
+      <h3>4c. Shortlist, empty</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Shortlist</span></div>
+          <div class="center">
+            <div class="big">empty</div>
+            <div class="t1">Nothing here yet</div>
+            <div class="t2">Swipe right on a job you like and it lands here.</div>
+            <div class="btn fill" style="width:100%">Go to my deck</div>
+          </div>
+        </div>
+        <div class="tabs"><span>Deck</span><span class="on">Shortlist</span><span>Profile</span></div>
+      </div>
+      <ol class="notes"><li>Empty state explains the next step.</li></ol>
+    </div>
+  </div>
+<div class="row" style="margin-top:34px"><div class="item"><h3>4d. Pending: did you apply? <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Shortlist</span><small></small></div><div class="seg"><span class="on">Interested 9</span><span>Applied 3</span></div><div class="banner">You opened Senior Backend Engineer. <b>Did you apply?</b> <u>Yes</u> · <u>Not yet</u></div><div class="rowitem"><div class="mini">8</div><div class="grow"><div class="t1" style="font-size:13px">Senior Backend Engineer</div><div class="t2">Sample Co · Bengaluru</div></div><span class="st ">Pending</span></div><div class="rowitem"><div class="mini" style="border-color:var(--warn)">6</div><div class="grow"><div class="t1" style="font-size:13px">Data Platform Engineer</div><div class="t2">Sample Labs · Remote</div></div><span class="st ">Apply</span></div><div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Platform Engineer</div><div class="t2">Example Inc · Pune</div></div><span class="st ">Apply</span></div></div><div class="tabs"><span class="">Deck</span><span class="on">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Covers the case where the person left the hirist page without answering.</li><li>Asks again on the next visit, never silently assumes.</li></ol></div><div class="item"><h3>4e. Change a status <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Shortlist</span><small></small></div><div class="seg"><span>Interested 9</span><span class="on">Applied 3</span></div><div class="rowitem"><div class="mini">8</div><div class="grow"><div class="t1" style="font-size:13px">Senior Backend Engineer</div><div class="t2">Applied 19 Dec</div></div><span class="st app">Applied</span></div><div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Platform Engineer</div><div class="t2">Applied 19 Dec</div></div><span class="st app">Applied</span></div></div><div class="scrim"></div><div class="sheet"><h4>Senior Backend Engineer</h4><div class="btn">Mark as not applied</div><div class="btn ghost">Remove from shortlist</div><div class="btn ghost">Cancel</div></div><div class="tabs"><span class="">Deck</span><span class="on">Shortlist</span><span class="">Profile</span></div></div><ol class="notes"><li>Long-press or tap the status chip.</li><li>Marking applied by mistake is reversible, and the profile recounts.</li></ol></div></div></section>
+
+<section>
+  <h2>5. Profile</h2>
+  <p class="sub">Your resume, plus what the jobs you applied to say about you: where you're strong and where you keep falling short.</p>
+  <div class="row">
+    <div class="item">
+      <h3>5a. Profile</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body" style="gap:7px">
+          <div class="nav"><span>Profile</span><small>⚙ Settings</small></div>
+          <div class="rowitem"><div class="mini" style="border-color:var(--line)">PDF</div><div class="grow"><div class="t1" style="font-size:13px">my-resume.pdf</div><div class="t2">Backend engineer · 4 yrs</div></div><span class="t2"><u>Replace</u></span></div>
+          <div class="t2">Based on the 3 jobs you applied to</div>
+          <div class="h">Strengths</div>
+          <div class="meter"><span class="lbl">Java</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">3</span></div>
+          <div class="meter"><span class="lbl">Kafka</span><span class="trk"><span class="fl" style="width:66%;display:block"></span></span><span class="n">2</span></div>
+          <div class="meter"><span class="lbl">AWS</span><span class="trk"><span class="fl" style="width:66%;display:block"></span></span><span class="n">2</span></div>
+          <div class="h">Gaps</div>
+          <div class="meter gap"><span class="lbl">Kubernetes</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">3</span></div>
+          <div class="meter gap"><span class="lbl">Airflow</span><span class="trk"><span class="fl" style="width:33%;display:block"></span></span><span class="n">1</span></div>
+          <div class="meter gap"><span class="lbl">dbt</span><span class="trk"><span class="fl" style="width:33%;display:block"></span></span><span class="n">1</span></div>
+          <div class="h">Why you skipped</div>
+          <div class="chips"><span class="chip">Salary 5</span><span class="chip">Stack 2</span><span class="chip">Location 1</span></div>
+        </div>
+        <div class="tabs"><span>Deck</span><span>Shortlist</span><span class="on">Profile</span></div>
+      </div>
+      <ol class="notes"><li>Bars count how many applied jobs matched each strength or missed each gap.</li><li>"Kubernetes 3" says: it blocked you in every job you applied to. That is the thing to learn.</li><li>Skip reasons close the loop with the left-swipe chips.</li></ol>
+    </div>
+    <div class="item">
+      <h3>5b. Profile, nothing applied yet</h3>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="body">
+          <div class="nav"><span>Profile</span><small>⚙ Settings</small></div>
+          <div class="rowitem"><div class="mini" style="border-color:var(--line)">PDF</div><div class="grow"><div class="t1" style="font-size:13px">my-resume.pdf</div><div class="t2">Backend engineer · 4 yrs</div></div><span class="t2"><u>Replace</u></span></div>
+          <div class="center">
+            <div class="big">no data</div>
+            <div class="t1">Your strengths and gaps show up here</div>
+            <div class="t2">Apply to a job and mark it applied. We'll add up what each one said about you.</div>
+            <div class="btn" style="width:100%">Open my shortlist</div>
+          </div>
+        </div>
+        <div class="tabs"><span>Deck</span><span>Shortlist</span><span class="on">Profile</span></div>
+      </div>
+      <ol class="notes"><li>Nothing is shown until there is something true to show.</li></ol>
+    </div>
+  </div>
+<div class="row" style="margin-top:34px"><div class="item"><h3>5c. What this gap blocked <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Profile</span><small></small></div><div class="t1" style="font-size:20px">Kubernetes</div><div class="t2">Missing in 3 of 3 jobs you applied to</div><div class="h">Jobs it affected</div><div class="rowitem"><div class="mini">8</div><div class="grow"><div class="t1" style="font-size:13px">Senior Backend Engineer</div><div class="t2">Sample Co</div></div><span class="st "></span></div><div class="rowitem"><div class="mini">7</div><div class="grow"><div class="t1" style="font-size:13px">Platform Engineer</div><div class="t2">Example Inc</div></div><span class="st "></span></div><div class="rowitem"><div class="mini">6</div><div class="grow"><div class="t1" style="font-size:13px">Data Platform Engineer</div><div class="t2">Sample Labs</div></div><span class="st "></span></div><div class="why">Your resume doesn't show Kubernetes. If you have used it, add it to your resume.</div><div class="btn" style="border-color:#6b3fd4;color:#6b3fd4;margin-top:auto">Practice Kubernetes questions <span class="v11">v1.1</span></div></div><div class="tabs"><span class="">Deck</span><span class="">Shortlist</span><span class="on">Profile</span></div></div><ol class="notes"><li>Turns a number into a next step.</li><li>Never says to claim a skill you lack. It says to add it only if you have it.</li></ol></div><div class="item"><h3>5d. Profile with one applied job <b>NEW</b></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Profile</span><small>⚙ Settings</small></div><div class="rowitem"><div class="mini" style="border-color:var(--line)">PDF</div><div class="grow"><div class="t1" style="font-size:13px">my-resume.pdf</div></div><span class="t2"><u>Replace</u></span></div><div class="banner">Based on 1 job. Apply to more for a clearer picture.</div><div class="h">Strengths</div><div class="meter"><span class="lbl">Java</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">1</span></div><div class="meter"><span class="lbl">Kafka</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">1</span></div><div class="h">Gaps</div><div class="meter gap"><span class="lbl">Kubernetes</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">1</span></div></div><div class="tabs"><span class="">Deck</span><span class="">Shortlist</span><span class="on">Profile</span></div></div><ol class="notes"><li>Small samples are labelled, not dressed up as a trend.</li></ol></div><div class="item"><h3>5e. Interview readiness <span class='v11'>v1.1</span></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Profile</span><small>⚙ Settings</small></div><div class="h">Strengths</div><div class="meter"><span class="lbl">Java</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">3</span></div><div class="meter"><span class="lbl">Kafka</span><span class="trk"><span class="fl" style="width:66%;display:block"></span></span><span class="n">2</span></div><div class="h">Gaps</div><div class="meter gap"><span class="lbl">Kubernetes</span><span class="trk"><span class="fl" style="width:100%;display:block"></span></span><span class="n">3</span></div><div class="h">Interview practice</div><div class="rowitem"><div class="mini">S</div><div class="grow"><div class="t1" style="font-size:13px">Kafka</div><div class="t2">2 sessions · Solid</div></div><span class="st "></span></div><div class="rowitem"><div class="mini" style="border-color:var(--bad)">W</div><div class="grow"><div class="t1" style="font-size:13px">Kubernetes</div><div class="t2">1 session · Shaky</div></div><span class="st "></span></div><div class="hint">Practice is private. It is never shared with employers.</div></div><div class="tabs"><span class="">Deck</span><span class="">Shortlist</span><span class="on">Profile</span></div></div><ol class="notes"><li>Practice results sit beside the real gaps they relate to.</li></ol></div></div></section>
+
+<section><h2>6. Settings <b>NEW</b></h2><p class="sub">Opens from the gear on Profile. Small, but without it people are stuck with their first choices.</p><div class="row"><div class="item"><h3>6a. Settings</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Profile</span><small>Settings</small></div><div class="rowitem"><div class="mini">R</div><div class="grow"><div class="t1" style="font-size:13px">Resume</div><div class="t2">my-resume.pdf</div></div><span class="st ">Replace</span></div><div class="rowitem"><div class="mini">P</div><div class="grow"><div class="t1" style="font-size:13px">Preferences</div><div class="t2">Backend · Bengaluru · Hybrid</div></div><span class="st ">Edit</span></div><div class="rowitem"><div class="mini">D</div><div class="grow"><div class="t1" style="font-size:13px">Data</div><div class="t2">Where your data lives</div></div><span class="st ">View</span></div><div class="rowitem"><div class="mini" style="border-color:var(--bad)">C</div><div class="grow"><div class="t1" style="font-size:13px">Clear all my data</div><div class="t2">Resume, swipes, shortlist</div></div><span class="st ">Clear</span></div><div class="hint" style="margin-top:auto">Jobs come from hirist. Scores are AI-written guidance, not hirist decisions.</div></div></div><ol class="notes"><li>Four things only. No account, so no sign-out.</li><li>Last line is the honesty note about where jobs and scores come from.</li></ol></div><div class="item"><h3>6b. Replace resume</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Settings</span><small>Resume</small></div><div class="rowitem"><div class="mini" style="border-color:var(--line)">PDF</div><div class="grow"><div class="t1" style="font-size:13px">my-resume.pdf</div></div></div></div><div class="scrim"></div><div class="sheet"><h4>Replace your resume?</h4><div class="t2">We will re-score your deck. Your swipes, shortlist and applied jobs stay.</div><div class="btn fill">Choose new resume</div><div class="btn ghost">Cancel</div></div></div><ol class="notes"><li>Says what is kept, so nobody fears losing their shortlist.</li><li>Re-scoring costs time and model calls, so it needs a deliberate tap.</li></ol></div><div class="item"><h3>6c. Clear all data</h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Settings</span><small>Data</small></div><div class="rowitem"><div class="mini" style="border-color:var(--bad)">!</div><div class="grow"><div class="t1" style="font-size:13px">Clear all my data</div></div></div></div><div class="scrim"></div><div class="sheet"><h4>Clear everything?</h4><div class="t2">This removes your resume, swipes, shortlist and applied list from this phone. It cannot be undone.</div><div class="btn" style="border-color:var(--bad);color:var(--bad)">Clear all data</div><div class="btn ghost">Cancel</div></div></div><ol class="notes"><li>Destructive action needs a confirmation that names what is lost.</li></ol></div></div></section><section><h2>7. AI interviewer <span class="v11">v1.1</span></h2><div class="band"><b>Version 1.1, built after version 1 works.</b> Not part of the first build or the 6 pm demo path.<br><b>Honest caveat:</b> the hackathon brief (direction 04) asks to test people on the actual job, not an AI-generated JD. This interviewer uses the real posting and your real resume, but the questions are AI-written. So it is presented as practice for you, never as a test for employers, and results are private.</div><div class="row"><div class="item"><h3>7a. Setup <span class="v11">v1.1</span></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Back</span><small>Practice</small></div><div class="t1">Senior Backend Engineer</div><div class="t2">Sample Co</div><div class="h">Focus on</div><div class="chips"><span class="chip on">Your gap: Kubernetes</span><span class="chip">The whole role</span><span class="chip">System design</span></div><div class="h">Questions</div><div class="seg"><span>3</span><span class="on">5</span><span>8</span></div><div class="h">Answer by</div><div class="seg"><span class="on">Typing</span><span>Voice</span></div><div class="hint">Questions come from this posting and your resume.</div><div class="btn fill" style="margin-top:auto">Start</div></div></div><ol class="notes"><li>Focus can target a gap from the Profile.</li><li>Voice is an open question: it is shown here only as a possibility.</li></ol></div><div class="item"><h3>7b. Interview <span class="v11">v1.1</span></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>Question 2 of 5</span><small>End early</small></div><div class="bub ai">The posting says you will own Kafka consumers at scale. How would you handle consumer lag spiking in production?</div><div class="bub me">I would first check partition skew and the slowest consumer...</div><div class="bub ai">Good. What would you change if the lag came from one slow downstream database?</div><div class="input" style="margin-top:auto">Type your answer...</div><div style="display:flex;gap:8px"><div class="btn ghost" style="flex:1">Skip</div><div class="btn fill" style="flex:2">Send</div></div></div></div><ol class="notes"><li>Each question cites the line of the posting it came from.</li><li>Skipping is allowed. Nothing is graded live.</li></ol></div><div class="item"><h3>7c. Debrief <span class="v11">v1.1</span></h3><div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="body" style="gap:10px"><div class="nav"><span>‹ Done</span><small>Debrief</small></div><div class="top"><div class="ring mid">B</div><div><div class="t1">Solid on Kafka, shaky on Kubernetes</div></div></div><div class="h">What worked</div><div class="why">You named partition skew and backpressure unprompted.</div><div class="h">What was missing</div><div class="why">No mention of resource limits or pod restarts, which the posting lists.</div><div class="flag">AI feedback is a guide, not a hiring signal.</div><div class="btn fill" style="margin-top:auto">Practice again</div></div></div><ol class="notes"><li>Feedback is tied to lines in the posting.</li><li>Says clearly it is a guide, not a verdict.</li></ol></div></div></section>
+
+<section>
+  <h2>Screen and state checklist</h2>
+  <table>
+    <tr><th>Screen</th><th>Loading</th><th>Empty</th><th>Error</th><th>Success</th></tr>
+    <tr><td>Start</td><td>1e Building the deck</td><td>1a</td><td>1f Retry, or paste text</td><td>1b, 1c, 1d</td></tr>
+    <tr><td>Deck</td><td>1e</td><td>2d End of deck</td><td>2e</td><td>2a, 2b</td></tr>
+    <tr><td>Job detail</td><td>Skeleton bars</td><td>Not applicable</td><td>"View only" if no link</td><td>3a</td></tr>
+    <tr><td>Shortlist</td><td>Skeleton rows</td><td>4c</td><td>Retry</td><td>4a, 4b</td></tr>
+    <tr><td>Profile</td><td>Skeleton bars</td><td>5b</td><td>Retry</td><td>5a, 5c, 5d</td></tr><tr><td>Settings</td><td>Not applicable</td><td>Not applicable</td><td>Retry</td><td>6a, 6b, 6c</td></tr><tr><td>Interviewer <span class="v11">v1.1</span></td><td>"Writing your questions"</td><td>Not applicable</td><td>Retry, keep answers</td><td>7a, 7b, 7c</td></tr></table>
+</section>
+
+<section>
+  <h2>Questions for you</h2>
+  <div class="callout">
+    <p><b>1.</b> Preferences step: keep it in the first build, or skip to save time?</p>
+    <p><b>2.</b> Card layout: right amount of information for one swipe?</p>
+    <p><b>3.</b> Profile source: only applied jobs (as drawn), or right swipes too?</p>
+    <p><b>4.</b> Interviewer (v1.1): typing only, or typing plus voice? And do you accept the "practice, not a test" framing?</p>
+    <p><b>5.</b> What happens after the deck is finished: a new deck tomorrow, or only when you press a button?</p>
+  </div></section>
+
+</body>
+</html>

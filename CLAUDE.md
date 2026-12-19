@@ -19,12 +19,13 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - `docs/` plan, wireframes, prototypes
 
 ## Status (update every session)
-- Stage: plan v2 and wireframes v2 drawn, awaiting owner review. No product code yet.
-- Done: Expo SDK 58 scaffold in `apps/mobile`, plan (`docs/PLAN.md`), wireframes (`docs/wireframes/index.html`, copy at `~/Downloads/swipehire-wireframes.html`).
-- Next: owner approves wireframes v2, then clickable prototypes, then approval of prototypes, then build in the order in PLAN.md section 11.
+- Stage: plan v3 and wireframes v3 drawn, awaiting owner review. No product code yet.
+- Done: Expo SDK 58 scaffold in `apps/mobile`, plan (`docs/PLAN.md`), wireframes (`docs/wireframes/`, mirrored in `~/Downloads/swipehire-wireframes/`).
+- Next: owner approves wireframes v3, then clickable prototypes, then approval of prototypes, then build in the order in PLAN.md section 11.
 - Blocked on: hirist MCP key (owner connects it with `claude mcp add`; never paste keys in chat), and the open decisions in PLAN.md section 15.
 
 ## Process rules
+- Never delete or overwrite an earlier wireframe version. Each version is its own file in `docs/wireframes/` (`v1.html`, `v2.html`, `v3.html`; `index.html` lists them). New work goes in the next version file. The owner liked v1.
 - Owner approves in order: plan, wireframes, prototypes. No product code before prototype approval.
 - Docs the owner opens are self-contained HTML in `~/Downloads`, opened with `open`; the `.md` in `docs/` stays the source of truth.
 - Update this file, `docs/PLAN.md` and the Obsidian note (`1- Projects/swipehire/SwipeHire.md`, single note, no four-file logs) in the same change as the work.
@@ -38,3 +39,4 @@ Read `docs/PLAN.md` first, then this file's Status and Decision log. Wireframes 
 - 2026-12-19 Wireframes: 5 screens (Start, Deck, Job detail, Shortlist, Profile) plus pop-ups (building deck, left-swipe reason, did-you-apply, end of deck, error, empty).
 - 2026-12-19 Wireframes v2: gap review (14 gaps), 15 user flows, new screens (check-what-we-read, preferences, settings, gap detail, closed job, login wall, pending banner, offline, low-fit deck). Corrected the privacy copy: the resume IS sent to the server and an AI model; say so.
 - 2026-12-19 AI interviewer added as v1.1 (after v1 works), framed as private practice because brief direction 04 objects to AI-generated JD tests. Typing vs voice open.
+- 2026-12-19 Wireframes v3: target roles definable on Profile (Applying for card, edit roles, update-deck confirmation, role pills on the deck, per-role strengths and gaps). v1 and v2 kept as separate files at the owner's request.

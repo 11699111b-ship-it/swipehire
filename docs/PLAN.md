@@ -1,6 +1,6 @@
 # SwipeHire: plan
 
-Working name. Status: plan v2. Wireframes v2 drawn (`docs/wireframes/index.html`), waiting for your review. After that come clickable prototypes. Nothing is built until you approve the prototypes.
+Working name. Status: plan v3. Wireframes v3 drawn (`docs/wireframes/v3.html`; v1 and v2 are kept beside it), waiting for your review. After that come clickable prototypes. Nothing is built until you approve the prototypes.
 
 Submission: 18:00 IST, 19 Dec 2026. Build time once approved: about 2.5 hours.
 
@@ -27,7 +27,7 @@ Brief directions it covers: **01** jobs that really fit, **05** honest postings.
 | 2 | Deck | Swipe through the jobs |
 | 3 | Job detail | See why it scored what it did, then apply |
 | 4 | Shortlist | See your interested and applied jobs |
-| 5 | Profile | See your cumulative strengths and gaps, tap a gap to see what it blocked |
+| 5 | Profile | Define the roles you are applying for, see your cumulative strengths and gaps (filter by role), tap a gap to see what it blocked |
 | 6 | Settings | Replace resume, edit preferences, see where data lives, clear data |
 | 7 | AI interviewer (v1.1) | Practice an interview for a job or a gap |
 
@@ -110,13 +110,22 @@ Not part of the first build or the 6 pm demo path. Drawn in the wireframes (sect
 - **Honest caveat:** the hackathon brief (direction 04) asks to test people on the actual job, not an AI-generated JD. This interviewer uses the real posting but writes the questions with AI. It is framed as practice for the user, never as a test for employers.
 - **Open:** typing only, or typing plus voice. Voice was dropped earlier as a forced fit, so it is shown only as a possibility.
 
+## 12b. Target roles (added in plan v3)
+
+The user defines which roles they are applying for on the Profile, not only at first launch.
+- Profile has an "Applying for" card. Edit opens a list of roles: add any role by typing, accept a suggestion read from the resume, mark one as Main, switch others off without deleting.
+- Saving offers "Update deck" (re-find and re-score for the roles, keeping swipes, shortlist and applied jobs) or "Save, update later".
+- The Deck shows role pills (All roles, then one per active role) and each card says which role it matches. A role with no jobs shows an honest empty state.
+- Profile strengths and gaps can be filtered by role.
+- Roles are the user's own entries. Suggestions never become roles unless the user adds them.
+
 ## 13. Gaps found in the first wireframes and what changed
 
-Critical: the privacy line was untrue (fixed). High: no preferences step, no fix for a wrongly read resume, no feedback after a right swipe, apply dead ends (login wall, closed job, leaving without answering), no honest state for a thin or low-fit deck, no offline state. Medium: no first-run swipe hint, one-job profile looked like a trend, gaps had no next step, no Settings, mistakes could not be undone, a purposeless Share button, accessibility not stated. Full table with reasons in the wireframes.
+Critical: the privacy line was untrue (fixed). High: target roles could only be set at first launch (v3 adds them to Profile), no preferences step, no fix for a wrongly read resume, no feedback after a right swipe, apply dead ends (login wall, closed job, leaving without answering), no honest state for a thin or low-fit deck, no offline state. Medium: no first-run swipe hint, one-job profile looked like a trend, gaps had no next step, no Settings, mistakes could not be undone, a purposeless Share button, accessibility not stated. Full table with reasons in the wireframes (v3).
 
 ## 14. User flows
 
-Fifteen flows plus one for v1.1, each mapped to screens, in the wireframes: first run, resume cannot be read, resume read wrongly, set preferences, swipe session, swipe right then apply, careful check then apply, left without answering, job closed or no link, few or low-fit jobs, finish the deck, learn from profile, replace resume, no connection, fix a mistake, and (v1.1) practice interview.
+Sixteen flows plus one for v1.1, each mapped to screens, in the wireframes: first run, resume cannot be read, resume read wrongly, set preferences, swipe session, swipe right then apply, careful check then apply, left without answering, job closed or no link, few or low-fit jobs, finish the deck, learn from profile, replace resume, change target roles, no connection, fix a mistake, and (v1.1) practice interview.
 
 ## 15. Decisions for you
 
@@ -127,4 +136,5 @@ Fifteen flows plus one for v1.1, each mapped to screens, in the wireframes: firs
 5. **Name:** `swipehire` is a placeholder.
 6. **Preferences step:** keep it in the first build, or cut it to save time. Recommendation: keep it, it protects the deck from wrong-city jobs.
 7. **After the deck:** new deck tomorrow, or only on a button press.
-8. **Interviewer (v1.1):** typing only or plus voice, and whether the "practice, not a test" framing is acceptable.
+8. **Several roles at once:** drawn as several active roles with a filter on the deck. Alternative: one role at a time.
+9. **Interviewer (v1.1):** typing only or plus voice, and whether the "practice, not a test" framing is acceptable.
