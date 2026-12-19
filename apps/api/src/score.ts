@@ -16,7 +16,7 @@ export type ScoredJob = {
   postedAt?: string; status: string; applicationsCount: number; role: string;
   score: number; band: "strong" | "partly" | "stretch"; reason: string;
   matched: string[]; missing: string[]; niceMatched: string[]; niceMissing: string[];
-  honesty: Honesty; description: string; url: string;
+  honesty: Honesty; description: string; url: string | null;
 };
 
 const MUST = /\s*\(must-have\)\s*$/i;
@@ -33,8 +33,10 @@ export function splitSkills(raw: string[]): { must: string[]; nice: string[] } {
   return { must, nice };
 }
 
-export function applyUrl(id: number): string {
-  return `https://www.hirist.com/j/${id}`;
+/** The MCP job records carry no apply URL. Set APPLY_URL_TEMPLATE (with {id}) only for a pattern verified to open the job. */
+export function applyUrl(id: number): string | null {
+  const template = process.env.APPLY_URL_TEMPLATE;
+  return template ? template.replace("{id}", String(id)) : null;
 }
 
 function experienceFit(years: number | undefined, min: number | null, max: number | null): number {

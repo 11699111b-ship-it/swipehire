@@ -1,0 +1,35 @@
+import type { Cv, Prefs, ScoredJob } from './types';
+
+const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8790';
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, init);
+  } catch {
+    throw new Error("Couldn't reach the server. Check your connection and try again.");
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error ?? 'Something went wrong. Try again.');
+  return body as T;
+}
+
+const json = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+export type ParsedResume = { skills: string[]; years?: number; chars: number };
+
+export const parseResumeText = (text: string) => request<ParsedResume>('/resume', json({ text }));
+
+export async function parseResumeFile(file: { uri: string; name: string; mimeType?: string; webFile?: File }) {
+  const form = new FormData();
+  if (file.webFile) form.append('file', file.webFile, file.name);
+  else form.append('file', { uri: file.uri, name: file.name, type: file.mimeType ?? 'application/octet-stream' } as unknown as Blob);
+  return request<ParsedResume>('/resume', { method: 'POST', body: form });
+}
+
+export type Sample = { name: string; cv: Cv; prefs: { roles: string[]; cities: string[]; workModes: string[] }; applications: { job_id: number; title: string; company: string; status: string; applied_on: string }[] };
+export const sampleCandidate = () => request<Sample>('/sample-candidate', { method: 'POST' });
+
+export type DeckResponse = { jobs: ScoredJob[]; considered: number; ms: number; source: string };
+export const fetchDeck = (cv: Cv, prefs: Prefs) =>
+  request<DeckResponse>('/deck', json({ cv: { skills: cv.skills, years: cv.years, headline: cv.headline }, prefs: { roles: prefs.roles.filter((r) => !prefs.pausedRoles.includes(r)), cities: prefs.cities, workModes: prefs.workModes } }));
