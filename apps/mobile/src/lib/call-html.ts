@@ -20,6 +20,7 @@ export function callHtml(c: CallInfo, t: Theme): string {
 html,body{height:100%;background:radial-gradient(120% 70% at 50% 30%, ${t.okBg} 0%, ${t.bg} 70%);color:${t.ink};overflow:hidden}
 body{display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
 .who{text-align:center;margin-top:8px}
+.badge{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:#fff4e0;color:#9a5b00;font-size:13px;font-weight:700;letter-spacing:.2px}
 .name{font-size:30px;font-weight:800;letter-spacing:-.3px}
 .title{font-size:16px;color:${t.mute};margin-top:6px;line-height:1.4}
 .state{margin-top:14px;font-size:17px;font-weight:600;color:${t.mute};font-variant-numeric:tabular-nums}
@@ -44,12 +45,12 @@ body{display:flex;flex-direction:column;align-items:center;padding:calc(28px + e
 .c:active{transform:scale(.92)}
 .note{color:${t.mute};font-size:12px;text-align:center;margin-top:18px}
 </style></head><body>
-<div class="who"><div class="name">${esc(c.name)}</div><div class="title">${esc(c.title)}<br>${esc(c.company)}</div><div id="state" class="state">Tap call to start</div></div>
+<div class="who"><div class="badge">AI-generated persona</div><div class="name">${esc(c.name)}</div><div class="title">${esc(c.title)}<br>${esc(c.company)}</div><div id="state" class="state">Tap call to start</div></div>
 <div class="stage"><div id="orb" class="orb"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="av">${esc(initials)}</div></div></div>
 <div id="cap" class="cap"></div>
 <div id="err" class="err"></div>
 <div id="bar" class="bar"></div>
-<div class="note">AI practice persona built from hirist data, not a real employee.</div>
+<div class="note">You are talking to an AI-generated persona built from hirist data, not a real employee.</div>
 <script type="module">
 const send = (m) => { const s = JSON.stringify(m); if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(s); else if (window.parent !== window) window.parent.postMessage(s, '*'); };
 const $ = (id) => document.getElementById(id);

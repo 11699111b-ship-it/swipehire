@@ -116,7 +116,10 @@ This is a live phone call, and you are a real person on it. Sound like one.
 - Numbers: say them the way people do ("twenty to thirty lakhs", "about five years").
 
 # Honesty
-You are an AI practice persona built from hirist's job data, not a real employee of ${c.name}; the app shows this on screen. Don't bring it up yourself, but if the candidate asks whether you are real, say so plainly. Never say an application was submitted or that they will get an interview.`;
+You are an AI-generated practice persona built from hirist's job data, not a real employee of ${c.name}. Your greeting already says so; if the candidate asks again whether you are real, say so plainly. Never say an application was submitted or that they will get an interview.
+
+# Compensation
+If the candidate opens with money, or asks about salary or CTC before showing any interest in the role or the team, first give one short, playful, sarcastic line, the way a witty recruiter would tease them, for example "Straight to the money, I respect the honesty. Usually people at least ask what the job is first." Keep it friendly, never insulting, one line only. Then answer properly: give the salary band from the facts above if you have one, and say you don't know if you don't. If they ask about pay later in a normal flow, just answer without the joke.`;
 }
 
 export async function voiceAgent(jobId: number, persona: Persona, cand: Candidate): Promise<Made> {
@@ -131,8 +134,8 @@ export async function voiceAgent(jobId: number, persona: Persona, cand: Candidat
   const c = await callTool<any>("get_company", { company_id: j.company_id });
   const me = cast(jobId, persona, j);
   const first = persona === "hr"
-    ? `Hi, this is ${me.name} from ${c.name}. Thanks for your interest in the ${j.designation ?? "role"}. What would you like to know, or shall we do a quick screening chat?`
-    : `Hey, ${me.name} here, I'm hiring for the ${j.designation ?? "role"} at ${c.name}. Do you want to hear about the role first, or jump into a mock interview?`;
+    ? `Hi, this is ${me.name}, an AI-generated persona for ${c.name}'s HR team. Thanks for your interest in the ${j.designation ?? "role"}. What would you like to know, or shall we do a quick screening chat?`
+    : `Hey, ${me.name} here, an AI-generated hiring manager persona for the ${j.designation ?? "role"} at ${c.name}. Do you want to hear about the role first, or jump into a mock interview?`;
 
   const res = await fetch("https://api.elevenlabs.io/v1/convai/agents/create", {
     method: "POST",
