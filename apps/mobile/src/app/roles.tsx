@@ -6,6 +6,7 @@ import { fetchDeck } from '@/lib/api';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 import { goBack } from '@/lib/nav';
+import { RoleSuggestions } from '@/components/role-suggestions';
 
 export default function Roles() {
   const t = useTheme();
@@ -49,6 +50,7 @@ export default function Roles() {
             style={{ flex: 1, borderWidth: 1.5, borderColor: t.line, borderRadius: 10, padding: 10, color: t.ink, fontSize: 15 }} />
           <Button label="Add" kind="outline" onPress={add} style={{ minHeight: 44 }} />
         </View>
+        <RoleSuggestions taken={draft.roles} onAdd={(r) => !draft.roles.includes(r) && setDraft({ ...draft, roles: [...draft.roles, r] })} />
         {error && <T color="bad" size={13}>{error}</T>}
       </ScrollView>
       <View style={{ padding: 16 }}><Button label={busy ? 'Updating deck...' : 'Save'} disabled={!valid || busy} onPress={() => (changed ? setAsk(true) : goBack())} /></View>

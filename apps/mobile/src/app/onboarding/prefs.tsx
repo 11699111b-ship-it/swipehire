@@ -6,6 +6,7 @@ import { Button, Chip, Chips, T } from '@/components/ui';
 import { useStore } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 import { goBack } from '@/lib/nav';
+import { RoleSuggestions } from '@/components/role-suggestions';
 
 const MODES = [['On-site', 'Office'], ['Hybrid', 'Hybrid'], ['Remote', 'Remote']] as const;
 
@@ -40,6 +41,7 @@ export default function Prefs() {
         <T size={24} weight="800">What are you after?</T>
         <T size={13} color="mute">All optional except at least one role. These are your choices, and you can change them later.</T>
         <ListField label="ROLES YOU ARE APPLYING FOR" hint="e.g. Backend Engineer" items={prefs.roles} onChange={(roles) => setPrefs({ roles })} />
+        <RoleSuggestions taken={prefs.roles} onAdd={(r) => !prefs.roles.includes(r) && setPrefs({ roles: [...prefs.roles, r] })} />
         <ListField label="LOCATIONS" hint="e.g. Bangalore" items={prefs.cities} onChange={(cities) => setPrefs({ cities })} />
         <View style={{ gap: 8 }}>
           <T size={12} color="mute">WORK MODE</T>
