@@ -1,30 +1,35 @@
 import { type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, Text, type TextStyle, View, type ViewStyle } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, type TextStyle, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { bandColor, useTheme } from '@/lib/theme';
+
+export const useScale = () => { const { width } = useWindowDimensions(); return Math.min(Math.max(width / 390, 1), 1.2) * 1.1; };
 
 export function T({ children, size = 14, weight = '400', color, style, lines }: { children: ReactNode; size?: number; weight?: TextStyle['fontWeight']; color?: 'mute' | 'ok' | 'bad' | 'warn' | 'onInk'; style?: TextStyle; lines?: number }) {
   const t = useTheme();
-  return <Text numberOfLines={lines} style={[{ fontSize: size, fontWeight: weight, color: color ? t[color] : t.ink }, style]}>{children}</Text>;
+  const k = useScale();
+  return <Text numberOfLines={lines} style={[{ fontSize: size * k, fontWeight: weight, color: color ? t[color] : t.ink }, style]}>{children}</Text>;
 }
 
 export function Button({ label, onPress, kind = 'fill', disabled, style }: { label: string; onPress: () => void; kind?: 'fill' | 'outline' | 'ghost' | 'danger'; disabled?: boolean; style?: ViewStyle }) {
   const t = useTheme();
   const fill = kind === 'fill';
+  const k = useScale();
   const border = kind === 'danger' ? t.bad : kind === 'ghost' ? t.line : t.ink;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress}
-      style={({ pressed }) => [{ minHeight: 48, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, backgroundColor: fill ? t.ink : 'transparent', borderColor: disabled ? t.line : border, opacity: pressed ? 0.7 : 1 }, style]}>
-      <Text style={{ fontWeight: '700', fontSize: 15, color: disabled ? t.line : fill ? t.onInk : kind === 'danger' ? t.bad : kind === 'ghost' ? t.mute : t.ink }}>{label}</Text>
+      style={({ pressed }) => [{ minHeight: 52, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, backgroundColor: fill ? t.ink : 'transparent', borderColor: disabled ? t.line : border, opacity: pressed ? 0.7 : 1 }, style]}>
+      <Text style={{ fontWeight: '700', fontSize: 16 * k, color: disabled ? t.line : fill ? t.onInk : kind === 'danger' ? t.bad : kind === 'ghost' ? t.mute : t.ink }}>{label}</Text>
     </Pressable>
   );
 }
 
 export function Chip({ label, tone = 'plain', on, onPress }: { label: string; tone?: 'plain' | 'ok' | 'bad' | 'warn'; on?: boolean; onPress?: () => void }) {
   const t = useTheme();
+  const k = useScale();
   const c = tone === 'ok' ? t.ok : tone === 'bad' ? t.bad : tone === 'warn' ? t.warn : t.mute;
   const body = (
-    <View style={{ minHeight: onPress ? 36 : undefined, justifyContent: 'center', borderRadius: 999, borderWidth: 1, borderColor: on ? t.ink : tone === 'plain' ? t.line : c, backgroundColor: on ? t.ink : 'transparent', paddingHorizontal: 10, paddingVertical: 4 }}>
-      <Text style={{ fontSize: 12, color: on ? t.onInk : tone === 'plain' ? t.ink : c }}>{label}</Text>
+    <View style={{ minHeight: onPress ? 40 : undefined, justifyContent: 'center', borderRadius: 999, borderWidth: 1, borderColor: on ? t.ink : tone === 'plain' ? t.line : c, backgroundColor: on ? t.ink : 'transparent', paddingHorizontal: 12, paddingVertical: 5 }}>
+      <Text style={{ fontSize: 13 * k, color: on ? t.onInk : tone === 'plain' ? t.ink : c }}>{label}</Text>
     </View>
   );
   return onPress ? <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>{body}</Pressable> : body;
@@ -34,6 +39,8 @@ export const Chips = ({ children }: { children: ReactNode }) => <View style={{ f
 
 export function Ring({ job, size = 54 }: { job: { score: number; band: 'strong' | 'partly' | 'stretch' }; size?: number }) {
   const t = useTheme();
+  const k = useScale();
+  size = size * Math.min(k, 1.15);
   return (
     <View accessibilityLabel={`Score ${job.score} out of 10`} style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 5, borderColor: bandColor(t, job.band), alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ fontWeight: '800', fontSize: size * 0.32, color: t.ink }}>{job.score}<Text style={{ fontSize: size * 0.18, color: t.mute }}>/10</Text></Text>
@@ -43,11 +50,12 @@ export function Ring({ job, size = 54 }: { job: { score: number; band: 'strong' 
 
 export function Meter({ label, n, max, tone, onPress }: { label: string; n: number; max: number; tone: 'ok' | 'bad'; onPress?: () => void }) {
   const t = useTheme();
+  const k = useScale();
   const body = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 }}>
-      <Text style={{ width: 150, fontSize: 13, color: t.ink }} numberOfLines={1}>{label}</Text>
+      <Text style={{ width: 150 * Math.min(k, 1.1), fontSize: 14 * k, color: t.ink }} numberOfLines={1}>{label}</Text>
       <View style={{ flex: 1, height: 10, borderRadius: 6, backgroundColor: t.fill, overflow: 'hidden' }}><View style={{ width: `${(n / Math.max(max, 1)) * 100}%`, height: '100%', backgroundColor: t[tone] }} /></View>
-      <Text style={{ width: 22, textAlign: 'right', fontSize: 12, color: t.mute }}>{n}</Text>
+      <Text style={{ width: 26, textAlign: 'right', fontSize: 13 * k, color: t.mute }}>{n}</Text>
     </View>
   );
   return onPress ? <Pressable accessibilityRole="button" onPress={onPress}>{body}</Pressable> : body;
